@@ -20,6 +20,9 @@
 | `public/index.html` | 前台(客戶端)。腕錶清單、詳情、詢問表單。即時讀 Firestore。 |
 | `public/console.html` | 後台管理。自製 DCLogic 框架(`<x-dc>`/`<sc-if>`/`<sc-for>`)。需登入。 |
 | `public/admin.html` | 後台登入頁(Firebase Auth Email/Password)。 |
+| `public/intro-watch.js` | 首頁開場的**控制器**:釘住的深色舞台、五段捲動鏡頭、指針顯示真實時間(捲動時轉、停下轉回)、第五段淡入主理人照片。對應 `index.html` 的 `#intro` 區塊。內含平面 Canvas 2D 版手錶作為**備援**。 |
+| `public/intro-watch-3d.js` | 開場的**擬真 3D 手錶**(three.js 即時渲染:金殼、太陽紋面盤、藍寶石鏡面、皮帶、攝影棚燈光)。只負責畫,由 `intro-watch.js` 每格呼叫 `window.__introWatch3D.render()`。載入失敗/不支援 WebGL/省流量模式時設 `window.__introWatch3DFailed`,自動退回平面版。改錶的外觀改這個檔;**平面備援版要同步改 `intro-watch.js` 的 `drawWatch()`**。 |
+| `public/vendor/three.module.min.js` | three.js r170(MIT)。**本機檔、不走 CDN、不需要 npm**;升級就直接換這個檔。 |
 | `public/firebase-config.js` | **三個 HTML 共用**的 Firebase 設定(ES module)。改設定只改這裡。 |
 | `public/support.js` | DCLogic 框架(後台用)。 |
 | `firestore.rules` / `storage.rules` | 安全規則。改完 push 會**自動部署**(見第 4 段)。 |
