@@ -32,6 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="window.lucide&&lucide.createIcons()"></script>
+<script defer src="intro-watch.js"></script>
 <style>
   :root{
     --bg:#f9f7f3;
@@ -47,6 +48,8 @@
     --ink-soft:#3a3a3c;
     --muted:#6a6a6c;
     --muted-2:#8a8a8c;
+    --night:#070b10;
+    --ivory:#f4f1ea;
     --serif-tc:"Noto Serif TC", serif;
     --serif-en:"Cormorant Garamond", "Noto Serif TC", serif;
     --sans-tc:"Noto Sans TC", sans-serif;
@@ -61,6 +64,7 @@
     line-height:1.7;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
+    overflow-x:clip; /* clip 不會讓 body 變成捲動容器,position:sticky(導覽列、開場舞台)才釘得住 */
     overscroll-behavior-x:none;
   }
   ::selection{background:var(--gold);color:#ffffff}
@@ -101,8 +105,8 @@
 
   /* ---- announcement ---- */
   .topbar{
-    background:#fdfcfa;border-bottom:1px solid var(--line);
-    font-size:12px;letter-spacing:.12em;color:var(--muted);
+    background:var(--night);border-bottom:1px solid rgba(244,241,234,.08);
+    font-size:12px;letter-spacing:.12em;color:rgba(244,241,234,.62);
     text-align:center;padding:9px 16px;
   }
   .topbar b{color:var(--gold);font-weight:500}
@@ -112,7 +116,15 @@
     position:sticky;top:0;z-index:50;
     transition:background .4s,border-color .4s,backdrop-filter .4s;
     border-bottom:1px solid transparent;
+    margin-bottom:-79px; /* 讓深色開場從導覽列底下開始 */
   }
+  /* 導覽列疊在深色開場上時改為淺色字 */
+  header.nav.on-dark .brand .mark,header.nav.on-dark .nav-toggle{color:var(--ivory)}
+  header.nav.on-dark .brand .sub{color:rgba(244,241,234,.66)}
+  header.nav.on-dark .nav-links a{color:rgba(244,241,234,.88)}
+  header.nav.on-dark .nav-links a:hover{color:var(--gold)}
+  header.nav.on-dark .nav-social a{border-color:rgba(244,241,234,.32);color:var(--ivory)}
+  header.nav.on-dark .nav-social a:hover{border-color:var(--gold);color:var(--gold)}
   header.nav.scrolled{
     background:rgba(253,252,250,.95);
     backdrop-filter:blur(14px);
@@ -136,30 +148,80 @@
   .nav-social i{width:17px;height:17px}
   .nav-toggle{display:none;background:none;border:0;color:var(--ink);cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center;margin-right:-10px}
 
-  /* ---- hero ---- */
-  .hero{position:relative;padding:96px 0 110px;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;top:-30%;right:-10%;width:70vw;height:70vw;max-width:900px;max-height:900px;
-    background:radial-gradient(circle,rgba(200,166,103,.08),transparent 62%);
-    pointer-events:none;
+  /* 導覽列固定在頂端,錨點跳轉時留出它的高度 */
+  #trust,#collection,#about,#process,#contact{scroll-margin-top:78px}
+
+  /* ---- intro:釘住的深色開場(手錶由 intro-watch.js 繪製) ---- */
+  .intro{position:relative;height:620vh;height:620svh;background:var(--night)}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night);color:var(--ivory)}
+  #watch{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage .scrim{position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(180deg,rgba(7,11,16,.78),rgba(7,11,16,0) 26%),
+      linear-gradient(0deg,rgba(7,11,16,.9),rgba(7,11,16,0) 36%),
+      linear-gradient(90deg,rgba(7,11,16,.6),rgba(7,11,16,0) 48%)}
+  /* 主理人照片:第五段淡入;screen 混色讓黑底照片融入舞台 */
+  .owner{position:absolute;right:clamp(0px,5vw,90px);bottom:0;height:min(90%,900px);opacity:0;pointer-events:none;
+    transform:translateY(var(--rise,0px));mix-blend-mode:screen;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .owner img{height:100%;width:auto;max-width:none;display:block}
+  .owner img:not([src]){display:none}
+
+  .rail{position:absolute;left:clamp(20px,4.3vw,62px);top:50%;transform:translateY(-50%);list-style:none;display:flex;flex-direction:column;z-index:3}
+  .rail::before{content:"";position:absolute;left:5px;top:22px;bottom:22px;width:1px;background:rgba(244,241,234,.28)}
+  .rail button{display:flex;align-items:center;gap:14px;height:54px;min-width:44px;position:relative;background:none;border:0;cursor:pointer;font-family:var(--serif-en);font-size:14px;letter-spacing:.14em;color:rgba(244,241,234,.6);transition:color .3s}
+  .rail .dot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(244,241,234,.75);background:var(--night);transition:background .3s,border-color .3s,box-shadow .3s}
+  .rail button:hover{color:var(--ivory)}
+  .rail .is-active button{color:var(--gold)}
+  .rail .is-active .dot{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,166,103,.2)}
+
+  .chapter{position:absolute;z-index:2;left:clamp(24px,9vw,130px);top:clamp(104px,17.5vh,170px);max-width:min(600px,calc(100vw - 48px));
+    opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .75s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+  .chapter.is-active{opacity:1;transform:none}
+  .ch-eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;color:var(--gold);margin-bottom:20px}
+  .ch-eyebrow .n{font-family:var(--serif-en);font-size:15px;letter-spacing:.16em;color:rgba(244,241,234,.72)}
+  .ch-eyebrow .bar{width:28px;height:1px;background:rgba(244,241,234,.5)}
+  .chapter h1,.chapter h2{font-family:var(--serif-tc);font-weight:600;font-size:clamp(34px,4.8vw,69px);line-height:1.16;letter-spacing:.01em;color:var(--ivory);text-shadow:0 2px 34px rgba(0,0,0,.65)}
+  .chapter .en{font-family:var(--serif-en);font-style:italic;font-weight:500;font-size:clamp(19px,2vw,28px);color:var(--gold);margin-top:14px}
+  .chapter .lead{margin-top:24px;font-size:16px;line-height:1.9;font-weight:300;color:rgba(244,241,234,.86);max-width:30em;text-shadow:0 1px 18px rgba(0,0,0,.7)}
+
+  .intro-cta{position:absolute;z-index:2;left:clamp(24px,9vw,130px);bottom:clamp(64px,10.5vh,100px);display:flex;gap:22px;flex-wrap:wrap;
+    opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+  .intro-cta.is-active{opacity:1;transform:none;pointer-events:auto}
+  .ibtn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 36px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.14em;white-space:nowrap;border:1px solid transparent;transition:transform .35s,background .35s,border-color .35s,color .35s}
+  .ibtn i,.ibtn svg{width:17px;height:17px}
+  .ibtn-solid{background:var(--ivory);color:var(--night)}
+  .ibtn-solid:hover{background:var(--gold);transform:translateY(-2px)}
+  .ibtn-line{border-color:rgba(244,241,234,.6);color:var(--ivory)}
+  .ibtn-line:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+  .intro-hint{position:absolute;z-index:2;left:50%;bottom:46px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.34em;color:rgba(244,241,234,.6);transition:opacity .4s}
+  .intro-hint i{display:block;width:1px;height:26px;background:linear-gradient(180deg,var(--gold),rgba(200,166,103,0));animation:introDrop 2.2s ease-in-out infinite;transform-origin:top}
+  .intro-hint.is-off{opacity:0}
+  @keyframes introDrop{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+  .intro-skip{position:absolute;z-index:3;right:clamp(20px,4.3vw,62px);bottom:42px;display:flex;align-items:center;height:44px;font-size:12px;letter-spacing:.2em;color:rgba(244,241,234,.72);transition:color .3s}
+  .intro-skip:hover{color:var(--gold)}
+  @media (max-width:760px){
+    .rail{display:none}
+    .chapter{top:100px}
+    .ch-eyebrow{font-size:11px;letter-spacing:.18em;gap:10px}
+    .ch-eyebrow .bar{width:18px}
+    .chapter .lead{margin-top:14px;font-size:13.5px;line-height:1.75}
+    .intro-cta{left:0;right:0;justify-content:center;padding:0 24px;gap:12px;bottom:60px}
+    .ibtn{height:52px;width:100%;max-width:340px}
+    .intro-hint{display:none}
+    .intro-skip{bottom:8px;left:0;right:0;justify-content:center}
+    .owner{right:auto;left:50%;bottom:184px;height:45%;transform:translate(-50%,var(--rise,0px))}
   }
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative}
-  .hero-copy .eyebrow{display:block;margin-bottom:26px}
-  .hero h1{
-    font-family:var(--serif-tc);font-weight:600;
-    font-size:clamp(40px,5.4vw,76px);line-height:1.08;letter-spacing:.01em;color:var(--ink);
+  /* 舊瀏覽器不支援 overflow:clip 時 sticky 釘不住:退回成一屏的靜態開場 */
+  @supports not (overflow:clip){
+    .intro{height:auto}
+    .intro-hint,.rail{display:none}
   }
-  .hero h1 .en{font-family:var(--serif-en);font-style:italic;font-weight:500;color:#b8965a;display:block;font-size:.62em;margin-top:14px;letter-spacing:.02em}
-  .hero p.lead{margin:30px 0 38px;font-size:17px;color:var(--ink-soft);font-weight:300;max-width:30em}
-  .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
-  .hero-figure{position:relative}
-  .hero-figure .photo{width:100%;aspect-ratio:3/4;border:1px solid var(--line-strong);box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
-  .hero-tag{
-    position:absolute;left:20px;bottom:20px;background:rgba(253,252,250,.95);border:1px solid var(--gold-dim);
-    padding:14px 20px;display:flex;align-items:center;gap:13px;
+  @media (prefers-reduced-motion:reduce){
+    .chapter,.intro-cta,.ibtn{transition:none}
+    .intro-hint i{animation:none}
   }
-  .hero-tag .n{font-family:var(--serif-en);font-size:34px;color:var(--gold);line-height:1}
-  .hero-tag .t{font-size:12px;letter-spacing:.16em;color:var(--ink-soft);text-transform:uppercase;line-height:1.4}
 
   /* ---- trust strip ---- */
   .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
@@ -386,8 +448,6 @@
   @media (max-width:880px){
     .nav-links,.nav-social{display:none}
     .nav-toggle{display:flex}
-    .hero-grid{grid-template-columns:1fr;gap:44px}
-    .hero-figure{order:-1}
     .about-grid{grid-template-columns:1fr;gap:40px}
     .about-figure{order:-1}
     .sec-head{flex-direction:column;align-items:flex-start}
@@ -430,9 +490,6 @@
     .specs .row:nth-child(odd){padding-right:12px}
     .d-cta{gap:10px}
     .d-cta .btn{flex:1 1 100%;justify-content:center;padding:13px 14px}
-    /* 首頁主按鈕改滿版直排 */
-    .hero-cta{gap:12px}
-    .hero-cta .btn{flex:1 1 100%;justify-content:center}
   }
   /* mobile menu */
   .mmenu{position:fixed;inset:0;z-index:60;background:rgba(249,247,243,.97);backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:30px;overscroll-behavior:contain;touch-action:none}
@@ -448,7 +505,7 @@
 
 <div class="topbar">全館現貨實拍 ・ 台灣本島可<b>面交驗錶</b> ・ 海外進口・正品保證</div>
 
-<header class="nav" id="nav">
+<header class="nav on-dark" id="nav">
   <div class="wrap nav-inner">
     <a href="#top" class="brand">
       <span class="mark">Barth<em>ON</em></span>
@@ -485,20 +542,50 @@
 </div>
 
 <a id="top"></a>
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy reveal">
-      <span class="eyebrow">Imported &amp; Curated Timepieces</span>
-      <h1>一個愛錶的人<br>分享自己的收藏<span class="en">For Collectors, By Passion.</span></h1>
-      <p class="lead">海外收藏而來的腕錶,運動款到正裝款、現代到古董都有,多數是親自入手實戴,偶爾也有配錶配到的全新品項與可預購錶款。現貨實拍、來源清楚,台灣本島歡迎面交驗錶,買得安心、戴得放心。</p>
-      <div class="hero-cta">
-        <a href="#collection" class="btn btn-gold"><i data-lucide="watch"></i>瀏覽精選腕錶</a>
-        <a href="#contact" class="btn btn-ghost"><i data-lucide="message-square"></i>FB Marketplace 詢問</a>
-      </div>
+<section class="intro" id="intro" aria-label="開場">
+  <div class="stage" id="stage">
+    <canvas id="watch" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="owner" id="owner"><img alt="主理人 BarthChen" decoding="async"></div>
+
+    <ol class="rail" aria-label="開場段落">
+      <li class="is-active"><button type="button" aria-label="第 1 段"><span class="dot"></span>01</button></li>
+      <li><button type="button" aria-label="第 2 段"><span class="dot"></span>02</button></li>
+      <li><button type="button" aria-label="第 3 段"><span class="dot"></span>03</button></li>
+      <li><button type="button" aria-label="第 4 段"><span class="dot"></span>04</button></li>
+      <li><button type="button" aria-label="第 5 段"><span class="dot"></span>05</button></li>
+    </ol>
+
+    <article class="chapter is-active">
+      <p class="ch-eyebrow"><span class="n">01</span><span class="bar"></span>Imported &amp; Curated Timepieces</p>
+      <h1 id="heroTitle">進口腕錶<br>藏家精選</h1>
+      <p class="en">For Collectors, By Passion.</p>
+    </article>
+    <article class="chapter">
+      <p class="ch-eyebrow"><span class="n">02</span><span class="bar"></span>正品保證</p>
+      <h2>來源清楚<br>每一支都可驗證</h2>
+    </article>
+    <article class="chapter">
+      <p class="ch-eyebrow"><span class="n">03</span><span class="bar"></span>現貨實拍</p>
+      <h2>你看到的照片<br>就是你拿到的錶</h2>
+    </article>
+    <article class="chapter">
+      <p class="ch-eyebrow"><span class="n">04</span><span class="bar"></span>面交驗錶</p>
+      <h2>台灣本島<br>歡迎當面驗錶</h2>
+    </article>
+    <article class="chapter">
+      <p class="ch-eyebrow"><span class="n">05</span><span class="bar"></span>主理人</p>
+      <h2>買得安心<br>戴得放心</h2>
+      <p class="lead" id="heroLead">海外收藏而來的腕錶,運動款到正裝款、現代到古董都有,多數是親自入手實戴,偶爾也有配錶配到的全新品項與可預購錶款。現貨實拍、來源清楚,台灣本島歡迎面交驗錶,買得安心、戴得放心。</p>
+    </article>
+
+    <div class="intro-cta is-active" id="introCta">
+      <a href="#collection" class="ibtn ibtn-solid"><i data-lucide="watch"></i>瀏覽精選腕錶</a>
+      <a href="#contact" class="ibtn ibtn-line"><i data-lucide="message-square"></i>FB Marketplace 詢問</a>
     </div>
-    <div class="hero-figure reveal">
-      <div class="photo empty" data-ph="主視覺腕錶照片"></div>
-    </div>
+
+    <div class="intro-hint" id="introHint" aria-hidden="true">往下捲動<i></i></div>
+    <a href="#trust" class="intro-skip">跳過開場 ↓</a>
   </div>
 </section>
 
@@ -672,9 +759,9 @@
   const WATCHES = [];
   // ---- 從 Firebase Firestore 載入已上架腕錶與文案 ----
   function _applyCopy(c){ try{
-    if(c.heroImg){ const el=document.querySelector(".hero-figure .photo"); if(el){ el.innerHTML='<img src="'+c.heroImg+'" alt="主理人 BarthChen" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">'; el.classList.remove('empty'); } }
-    if(c.heroLead){ const el=document.querySelector(".hero p.lead"); if(el) el.textContent=c.heroLead; }
-    if(c.heroTitle){ const h=document.querySelector(".hero h1"); if(h){ const en=h.querySelector(".en"); h.innerHTML=c.heroTitle.split(/\s+/).join("<br>")+(en?en.outerHTML:""); } }
+    if(c.heroImg){ const im=document.querySelector("#owner img"); if(im) im.src=c.heroImg; }
+    if(c.heroLead){ const el=document.getElementById("heroLead"); if(el) el.textContent=c.heroLead; }
+    if(c.heroTitle){ const h=document.getElementById("heroTitle"); if(h){ h.textContent=""; c.heroTitle.split(/\s+/).filter(Boolean).forEach((t,i)=>{ if(i) h.appendChild(document.createElement("br")); h.appendChild(document.createTextNode(t)); }); } }
     if(c.aboutText){
       // 後台文案是唯一來源:填入第一段、移除其餘寫死的段落(否則內容會重複);換行可分段
       const ps=[...document.querySelectorAll("#about .about-grid p")];
@@ -1077,7 +1164,12 @@
 
   // nav scroll
   const nav = document.getElementById("nav");
-  const onScroll = ()=>{ nav.classList.toggle("scrolled", window.scrollY>20); };
+  const introEl = document.getElementById("intro");
+  const onScroll = ()=>{
+    const dark = !!introEl && introEl.getBoundingClientRect().bottom > 79;
+    nav.classList.toggle("on-dark", dark);
+    nav.classList.toggle("scrolled", !dark && window.scrollY>20);
+  };
   window.addEventListener("scroll", onScroll); onScroll();
 
   // mobile menu
@@ -1107,8 +1199,6 @@
   function revealAll(){
     document.querySelectorAll(".reveal:not(.in), .card:not(.in)").forEach(el=>{el.classList.add("in");el.style.transition="none";el.style.opacity="1";el.style.transform="none";});
   }
-  // hero must appear immediately regardless of scroll
-  document.querySelectorAll(".hero .reveal").forEach(el=>{el.classList.add("in");el.style.transition="none";el.style.opacity="1";el.style.transform="none";});
   window.addEventListener("load", ()=>setTimeout(revealAll, 500));
   setTimeout(revealAll, 1400);
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");

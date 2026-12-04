@@ -20,6 +20,7 @@
 | `public/index.html` | 前台(客戶端)。腕錶清單、詳情、詢問表單。即時讀 Firestore。 |
 | `public/console.html` | 後台管理。自製 DCLogic 框架(`<x-dc>`/`<sc-if>`/`<sc-for>`)。需登入。 |
 | `public/admin.html` | 後台登入頁(Firebase Auth Email/Password)。 |
+| `public/intro-watch.js` | 首頁開場動畫:用 Canvas 即時繪製的正裝錶(釘住的深色舞台、五段捲動鏡頭、指針顯示真實時間)。對應 `index.html` 的 `#intro` 區塊。 |
 | `public/firebase-config.js` | **三個 HTML 共用**的 Firebase 設定(ES module)。改設定只改這裡。 |
 | `public/support.js` | DCLogic 框架(後台用)。 |
 | `firestore.rules` / `storage.rules` | 安全規則。改完 push 會**自動部署**(見第 4 段)。 |
