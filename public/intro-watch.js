@@ -2,7 +2,9 @@
  * - 沒有捲動時,指針顯示訪客裝置的真實時間。
  * - 捲動時指針跟著轉、鏡頭依五個段落推近/拉遠;停下後指針轉回正確時間。
  * - 第五段若有主理人照片(#owner img,由 index.html 的 _applyCopy 帶入),手錶淡出、照片淡入。
- * 純 Canvas 2D,不依賴任何函式庫或圖檔。 */
+ * 手錶本體有兩種畫法:
+ *   - 擬真 3D(intro-watch-3d.js + three.js):就緒後由它畫在下層的 #watch3d,這裡只在上層疊暗角。
+ *   - 平面 Canvas 2D(本檔的 drawWatch):3D 載入失敗或裝置不支援 WebGL 時的備援。 */
 (function(){
   var cv = document.getElementById('watch');
   var intro = document.getElementById('intro'), stage = document.getElementById('stage');
@@ -38,6 +40,8 @@
   var W = 0, H = 0, DPR = 1, S0 = 100, unit = 100;
   var p = 0, target = 0, offset = 0, lastScroll = -1e9, last = 0, lastDraw = -1e9, active = 0, running = true, ownerShown = -1;
   var hasConic = typeof ctx.createConicGradient === 'function';
+  // 擬真 3D:有掛 intro-watch-3d.js 才等它;r3 就緒前先留黑,等太久(WAIT3D 毫秒)就先畫平面版
+  var want3d = !!document.querySelector('script[data-intro3d]'), r3 = null, mix = 0, t0 = performance.now(), WAIT3D = 3500;
   var TAU = Math.PI * 2;
   var SERIF = '"Cormorant Garamond", Georgia, serif', SANS = '"Noto Sans TC", sans-serif';
   var IVORY = '#f4f1ea', GOLD = ['#f8ebc6','#d5b56f','#8f6f34','#e2c583','#86662d'];
@@ -51,6 +55,7 @@
     W = stage.clientWidth; H = stage.clientHeight;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     S0 = W < 760 ? Math.min(H * .24, W * .36) : Math.min(H * .28, W * .2);
+    if (r3) r3.resize(W, H, DPR);
     lastDraw = -1e9;
   }
   function readScroll(){
@@ -67,7 +72,7 @@
       z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)),
       fx: lerp(a.fx, b.fx, e), fy: lerp(a.fy, b.fy, e),
       ax: lerp(a.ax, b.ax, e), ay: lerp(a.ay, b.ay, e),
-      seg: seg, last: i === SEGS - 1 ? e : 0
+      seg: seg, i: i, e: e, last: i === SEGS - 1 ? e : 0
     };
   }
   function setActive(i){
@@ -240,22 +245,32 @@
 
   function draw(){
     ctx.setTransform(DPR,0,0,DPR,0,0);
-    ctx.fillStyle = '#070b10'; ctx.fillRect(0,0,W,H);
-
     var cam = camera(p), S = S0 * cam.z;
-    unit = S * DPR;
-    ctx.translate(cam.ax * W - cam.fx * S, cam.ay * H - cam.fy * S);
-    ctx.scale(S, S);
-
-    var glow = ctx.createRadialGradient(0,0,.5, 0,0,3.6);
-    glow.addColorStop(0,'rgba(200,166,103,.26)'); glow.addColorStop(.4,'rgba(200,166,103,.08)'); glow.addColorStop(1,'rgba(200,166,103,0)');
-    ctx.fillStyle = glow; ctx.fillRect(-4,-4,8,8);
-
     // 指針 = 現在的真實時間 + 捲動造成的偏移(停下後偏移歸零,指針轉回正確時間)
     var d = new Date(), secs = d.getSeconds() + d.getMilliseconds() / 1000;
-    drawWatch(d.getHours() * 60 + d.getMinutes() + secs / 60 + offset, secs, p, String(d.getDate()));
+    var mins = d.getHours() * 60 + d.getMinutes() + secs / 60 + offset, date = String(d.getDate());
 
-    ctx.setTransform(DPR,0,0,DPR,0,0);
+    if (r3 && window.__introWatch3DFailed) r3 = null;             // WebGL 中途失效:退回平面版
+    if (!r3 && window.__introWatch3D && !window.__introWatch3DFailed){ r3 = window.__introWatch3D; r3.resize(W, H, DPR); mix = 0; }
+    if (r3){
+      // 擬真版:3D 畫在下層,這張畫布清空,只負責疊在上面的暗角
+      ctx.clearRect(0,0,W,H);
+      r3.render({ mins: mins, secs: secs, date: date, i: cam.i, e: cam.e, z: cam.z, fx: cam.fx, fy: cam.fy, ax: cam.ax, ay: cam.ay,
+                  W: W, H: H, S0: S0, t: performance.now() / 1000, still: reduce });
+      if (mix < 1){ ctx.fillStyle = 'rgba(7,11,16,' + (1 - mix).toFixed(3) + ')'; ctx.fillRect(0,0,W,H); }
+    } else {
+      ctx.fillStyle = '#070b10'; ctx.fillRect(0,0,W,H);
+      if (!(want3d && !window.__introWatch3DFailed && performance.now() - t0 < WAIT3D)){
+        unit = S * DPR;
+        ctx.translate(cam.ax * W - cam.fx * S, cam.ay * H - cam.fy * S);
+        ctx.scale(S, S);
+        var glow = ctx.createRadialGradient(0,0,.5, 0,0,3.6);
+        glow.addColorStop(0,'rgba(200,166,103,.26)'); glow.addColorStop(.4,'rgba(200,166,103,.08)'); glow.addColorStop(1,'rgba(200,166,103,0)');
+        ctx.fillStyle = glow; ctx.fillRect(-4,-4,8,8);
+        drawWatch(mins, secs, p, date);
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+      }
+    }
 
     // 第五段:有主理人照片時,手錶淡出、照片淡入
     var own = (ownerImg && ownerImg.complete && ownerImg.naturalWidth > 0) ? cam.last : 0;
@@ -296,8 +311,10 @@
         if (Math.abs(offset) < .02) offset = 0;
       }
     }
-    // 靜止時只有秒針在走,降到約 20fps 省電
-    if (moving || offset !== 0 || Math.abs(p - prev) > 1e-5 || now - lastDraw >= 50){ draw(); lastDraw = now; }
+    var fading = r3 && mix < 1;
+    if (fading) mix = Math.min(1, mix + dt / .8);                // 3D 就緒後淡入
+    // 靜止時只有秒針在走(3D 版另有極緩的鏡頭晃動),降到約 20~30fps 省電
+    if (moving || fading || offset !== 0 || Math.abs(p - prev) > 1e-5 || now - lastDraw >= (r3 ? 33 : 50)){ draw(); lastDraw = now; }
     requestAnimationFrame(frame);
   }
   function start(){ if (!running){ running = true; last = performance.now(); requestAnimationFrame(frame); } }

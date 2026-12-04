@@ -33,6 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="window.lucide&&lucide.createIcons()"></script>
 <script defer src="intro-watch.js"></script>
+<script type="module" src="intro-watch-3d.js" data-intro3d></script>
 <style>
   :root{
     --bg:#f9f7f3;
@@ -154,7 +155,7 @@
   /* ---- intro:釘住的深色開場(手錶由 intro-watch.js 繪製) ---- */
   .intro{position:relative;height:620vh;height:620svh;background:var(--night)}
   .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night);color:var(--ivory)}
-  #watch{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #watch,#watch3d{position:absolute;inset:0;width:100%;height:100%;display:block}
   .stage .scrim{position:absolute;inset:0;pointer-events:none;
     background:
       linear-gradient(180deg,rgba(7,11,16,.78),rgba(7,11,16,0) 26%),
