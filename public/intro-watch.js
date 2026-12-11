@@ -18,6 +18,8 @@
 
   var SPIN = 300;                  // 整段開場捲完,指針共轉過幾分鐘(300 = 5 小時)
   var HOLD = 0.35;                 // 最後一段停留的長度(以「段」為單位)
+  // 停止捲動後指針轉回真實時間的節奏:先停 BACK_WAIT 秒不動,再用 BACK_RAMP 秒慢慢起步,之後以 BACK_RATE 的速度收斂(數字越小越慢)
+  var BACK_WAIT = 1.0, BACK_RAMP = 1.2, BACK_RATE = 1.3;
   var SEGS = chapters.length - 1;  // 鏡頭移動的段數
   var SPAN = SEGS + HOLD;
 
@@ -38,7 +40,7 @@
   ];
 
   var W = 0, H = 0, DPR = 1, S0 = 100, unit = 100;
-  var p = 0, target = 0, offset = 0, lastScroll = -1e9, last = 0, lastDraw = -1e9, active = 0, running = true, ownerShown = -1;
+  var p = 0, target = 0, offset = 0, lastScroll = -1e9, last = 0, lastDraw = -1e9, active = 0, running = true, ownerShown = -1, stopAt = -1;
   var hasConic = typeof ctx.createConicGradient === 'function';
   // 擬真 3D:有掛 intro-watch-3d.js 才等它;r3 就緒前先留黑,等太久(WAIT3D 毫秒)就先畫平面版
   var want3d = !!document.querySelector('script[data-intro3d]'), r3 = null, mix = 0, t0 = performance.now(), WAIT3D = 3500;
@@ -306,9 +308,15 @@
     if (!reduce){
       offset += (p - prev) * SPIN;                               // 捲動時指針跟著轉(往下捲往前、往上捲往後)
       moving = now - lastScroll < 220 || Math.abs(target - p) > .0015;
-      if (!moving && offset !== 0){                              // 停下來:轉回正確時間
-        offset *= Math.exp(-dt * 2.4);
-        if (Math.abs(offset) < .02) offset = 0;
+      if (moving) stopAt = -1;
+      else if (offset !== 0){                                    // 停下來:先停一下,再緩緩轉回正確時間(不要一放開就回彈)
+        if (stopAt < 0) stopAt = now;
+        var rest = (now - stopAt) / 1000;                        // 用真實經過的時間算,畫面卡頓時等待也不會被拉長
+        if (rest > BACK_WAIT){
+          var k = Math.min((rest - BACK_WAIT) / BACK_RAMP, 1); k = k * k * (3 - 2 * k);
+          offset *= Math.exp(-dt * BACK_RATE * k);
+          if (Math.abs(offset) < .02) offset = 0;
+        }
       }
     }
     var fading = r3 && mix < 1;
