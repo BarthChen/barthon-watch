@@ -128,12 +128,12 @@ export function trackContactClick(p) {
 
 /**
  * 詢問表單成功寫入 Firestore 後。
+ * item_name 為空／未指定時省略該參數。
  * @param {{ item_name?: string }} [p]
  */
 export function trackGenerateLead(p) {
-  sendEvent('generate_lead', {
-    item_name: (p && p.item_name) || undefined
-  });
+  const itemName = p && typeof p.item_name === 'string' ? p.item_name.trim() : '';
+  sendEvent('generate_lead', itemName ? { item_name: itemName } : {});
 }
 
 /**

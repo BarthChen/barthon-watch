@@ -236,34 +236,49 @@ function replaceBetween(source, start, end, inner) {
 // SEO copy builders
 // ---------------------------------------------------------------------------
 
-/** @param {any} w */
-function pageTitle(w) {
-  const brand = w.brand || '';
+/**
+ * brand + name + ref 顯示名稱；name 已含 ref 時不重複。
+ * @param {any} w
+ * @param {{ includeRef?: boolean }} [opts]
+ */
+function watchDisplayName(w, opts = {}) {
+  const includeRef = opts.includeRef !== false;
+  const brand = String(w.brand || '').trim();
   const name = String(w.name || '').trim();
   const ref = String(w.ref || '').trim();
-  // name 已含 ref 時不重複（如 Sky-Dweller 336934）
-  const model =
-    ref && name && !name.toLowerCase().includes(ref.toLowerCase())
-      ? `${name} ${ref}`
-      : name || ref;
+  let model = name;
+  if (includeRef && ref) {
+    const already = name && name.toLowerCase().includes(ref.toLowerCase());
+    if (!already) model = [name, ref].filter(Boolean).join(' ');
+    else if (!name) model = ref;
+  }
+  return [brand, model].filter(Boolean).join(' ');
+}
+
+/** @param {any} w */
+function pageTitle(w) {
+  const sold = normalizeSaleState(w) === 'sold';
   const cond = w.condition ? String(w.condition) : '';
-  const bits = [brand, model, cond].filter(Boolean);
-  return `${bits.join(' ')}｜BarthON 鐘錶 台灣現貨實拍`;
+  const bits = [watchDisplayName(w), cond].filter(Boolean);
+  const suffix = sold ? '已售出紀錄' : '台灣現貨實拍';
+  return `${bits.join(' ')}｜BarthON 鐘錶 ${suffix}`;
 }
 
 /** @param {any} w */
 function pageDescription(w) {
-  const brand = w.brand || '';
-  const model = w.name || '';
+  const saleState = normalizeSaleState(w);
+  const sold = saleState === 'sold';
   const cond = w.condition || '';
   const price = formatPriceDisplay(w.price);
-  const avail = availabilityLabel(normalizeSaleState(w));
+  const avail = availabilityLabel(saleState);
   const parts = [
-    `BarthON 鐘錶精選 ${brand} ${model}`.trim(),
+    `BarthON 鐘錶精選 ${watchDisplayName(w, { includeRef: false })}`.trim(),
     cond ? `${cond}` : '',
     `${avail}`,
     price && price !== '價格請洽' ? `售價 ${price}` : '',
-    '台灣面交驗錶・現貨實拍・正品保證',
+    sold
+      ? '台灣面交驗錶・已售出紀錄・正品保證'
+      : '台灣面交驗錶・現貨實拍・正品保證',
   ].filter(Boolean);
   return parts.join('，');
 }
@@ -314,7 +329,7 @@ function buildJsonLd(w) {
   const product = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: [w.brand, w.name].filter(Boolean).join(' '),
+    name: watchDisplayName(w),
     description: pageDescription(w),
     brand: { '@type': 'Brand', name: w.brand || 'BarthON' },
     image: images.length ? images : [`${SITE}/og-image.png`],
@@ -855,7 +870,7 @@ function renderItemListJsonLd(watches) {
     '@type': 'ListItem',
     position: i + 1,
     url: `${SITE}/watches/${w.slug}/`,
-    name: [w.brand, w.name].filter(Boolean).join(' '),
+    name: watchDisplayName(w),
   }));
   return {
     '@context': 'https://schema.org',
@@ -870,7 +885,7 @@ function renderWatchLinksHtml(watches) {
   const links = watches
     .map(
       (w) =>
-        `  <li><a href="/watches/${escapeHtml(w.slug)}/">${escapeHtml(w.brand)} ${escapeHtml(w.name)}${w.ref ? ' ' + escapeHtml(w.ref) : ''}（${escapeHtml(availabilityLabel(normalizeSaleState(w)))}）</a></li>`
+        `  <li><a href="/watches/${escapeHtml(w.slug)}/">${escapeHtml(watchDisplayName(w))}（${escapeHtml(availabilityLabel(normalizeSaleState(w)))}）</a></li>`
     )
     .join('\n');
   return `<nav class="seo-watch-index" aria-label="腕錶目錄（搜尋引擎）">
