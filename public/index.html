@@ -35,6 +35,11 @@
 <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="window.lucide&&lucide.createIcons()"></script>
 <script defer src="intro-watch.js"></script>
 <script type="module" src="intro-watch-3d.js" data-intro3d></script>
+<!-- GA4：僅前台；/console 與 /admin 不載入此模組。與 Firestore analytics.js 並行、互不取代。 -->
+<script type="module">
+  import { initGA4 } from './ga4.js';
+  initGA4();
+</script>
 <style>
   :root{
     /* 整頁深色:與開場舞台同一套夜色、象牙白、金色 */
@@ -1036,6 +1041,8 @@
     if(window.__analytics) window.__analytics.trackProductClick(id, w.brand, w.name);  // 新分析
     if(window.__analytics) window.__analytics.trackProductView(id, w.brand, w.name);   // 新分析
     history.replaceState(null, "", "#w"+id); // 供分享:網址帶上這支錶的深連結
+    // GA4 虛擬 page_view（腕錶詳情為 hash 深連結，非獨立 HTML）
+    if(window.__ga4) window.__ga4.trackPageView(location.pathname + location.search + location.hash);
     const shareUrl = location.origin + location.pathname + "#w" + id;
     const shareText = `${w.brand} ${w.name}｜BarthON 精選腕錶`;
     const detailBadges=[...(w.badges||[]),...(w.badge?[w.badge]:[])];
@@ -1118,6 +1125,8 @@
     detail.setAttribute("aria-hidden","true");
     document.body.style.overflow = "";
     if((location.hash||"").indexOf("#w")===0) history.replaceState(null, "", location.pathname + location.search); // 清掉分享深連結
+    // 回到列表視圖時送 GA4 page_view（與開啟詳情對稱；同 path 不會雙計）
+    if(window.__ga4) window.__ga4.trackPageView(location.pathname + location.search + location.hash);
   }
   // 分享連結載入時,自動開啟對應腕錶(需 WATCHES 已載入)
   function openFromHash(){
