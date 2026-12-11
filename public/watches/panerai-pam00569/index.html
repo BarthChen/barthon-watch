@@ -121,6 +121,16 @@
   .scard-price{font-family:var(--serif-en);color:var(--gold-bright);font-size:16px}
   .similar-more{margin-top:22px}
   .similar-more a{color:var(--gold);letter-spacing:.06em}
+  .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .contact-row a{font-size:12px;letter-spacing:.06em;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft)}
+  .contact-row a:hover{border-color:var(--gold);color:var(--gold-bright)}
+  .g-main{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(3,5,8,.95)}
+  .lightbox.open{display:flex}
+  .lb-img{max-width:92vw;max-height:88vh;object-fit:contain}
+  .lb-btn{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:rgba(7,11,16,.72);border:1px solid var(--line-strong);border-radius:50%;color:var(--ink);cursor:pointer}
+  .lb-close{top:20px;right:20px}.lb-prev{left:24px;top:50%;transform:translateY(-50%)}.lb-next{right:24px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ink-soft);background:rgba(7,11,16,.72);padding:6px 14px;border-radius:20px}
   footer.site{border-top:1px solid var(--line);padding:40px 0 28px;color:var(--muted);font-size:13px}
   .foot-brand .mark{font-family:var(--serif-en);font-size:22px;color:var(--ink);margin-bottom:8px}
   .foot-brand .mark em{color:var(--gold);font-style:normal}
@@ -163,23 +173,23 @@
   <section class="product">
     <div class="wrap product-grid">
       <div class="gallery">
-        <div class="g-main" id="gMain">
-          <img id="mainImg" src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_5ko93q6eubb_ChatGPT_Image_2026_7_5____07_13_23__9_.png?alt=media&amp;token=fe915636-bf31-4645-9cb8-f031e5ce5410" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍">
+        <div class="g-main" id="gMain" title="點擊放大原圖">
+          <img id="mainImg" src="/thumbs/75dc60a51006d89e6fc6.webp" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_5ko93q6eubb_ChatGPT_Image_2026_7_5____07_13_23__9_.png?alt=media&amp;token=fe915636-bf31-4645-9cb8-f031e5ce5410" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.onerror=null;this.src=this.dataset.full}">
           <div class="sold-mask"><span class="sold-stamp">已售出</span></div>
         </div>
-        <div class="g-thumbs"><button type="button" class="thumb is-active" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_5ko93q6eubb_ChatGPT_Image_2026_7_5____07_13_23__9_.png?alt=media&amp;token=fe915636-bf31-4645-9cb8-f031e5ce5410" aria-label="照片 1"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_5ko93q6eubb_ChatGPT_Image_2026_7_5____07_13_23__9_.png?alt=media&amp;token=fe915636-bf31-4645-9cb8-f031e5ce5410" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 1" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652806_sdzhg28zob_ChatGPT_Image_2026_7_5____07_16_46__3_.png?alt=media&amp;token=fe39130b-861f-45b8-8546-2ed5c4769a85" aria-label="照片 2"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652806_sdzhg28zob_ChatGPT_Image_2026_7_5____07_16_46__3_.png?alt=media&amp;token=fe39130b-861f-45b8-8546-2ed5c4769a85" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 2" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_xwtch6q8j4_ChatGPT_Image_2026_7_5____07_13_21__1_.png?alt=media&amp;token=7b8b976c-55be-4da4-84e1-5ecbd42944ca" aria-label="照片 3"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_xwtch6q8j4_ChatGPT_Image_2026_7_5____07_13_21__1_.png?alt=media&amp;token=7b8b976c-55be-4da4-84e1-5ecbd42944ca" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 3" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_94jjhj9nnnj_ChatGPT_Image_2026_7_5____07_13_21__2_.png?alt=media&amp;token=b80cce2f-015a-428a-ab13-11d863adea8e" aria-label="照片 4"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_94jjhj9nnnj_ChatGPT_Image_2026_7_5____07_13_21__2_.png?alt=media&amp;token=b80cce2f-015a-428a-ab13-11d863adea8e" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 4" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_do1as5hu3p6_ChatGPT_Image_2026_7_5____07_13_21__3_.png?alt=media&amp;token=b40d677b-8585-4004-a7ef-43819be6cb3b" aria-label="照片 5"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_do1as5hu3p6_ChatGPT_Image_2026_7_5____07_13_21__3_.png?alt=media&amp;token=b40d677b-8585-4004-a7ef-43819be6cb3b" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 5" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_6xjescjs1lf_ChatGPT_Image_2026_7_5____07_13_22__4_.png?alt=media&amp;token=4a9e4753-d2aa-44c3-9623-432d4c2aa62e" aria-label="照片 6"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_6xjescjs1lf_ChatGPT_Image_2026_7_5____07_13_22__4_.png?alt=media&amp;token=4a9e4753-d2aa-44c3-9623-432d4c2aa62e" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_luewsba4ie_ChatGPT_Image_2026_7_5____07_13_22__5_.png?alt=media&amp;token=31fc4216-baac-44f9-b612-7208037d7acf" aria-label="照片 7"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_luewsba4ie_ChatGPT_Image_2026_7_5____07_13_22__5_.png?alt=media&amp;token=31fc4216-baac-44f9-b612-7208037d7acf" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 7" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_ztpv6onf7ek_ChatGPT_Image_2026_7_5____07_13_22__6_.png?alt=media&amp;token=7c1b7517-0169-4168-b2e9-50695edb9b7a" aria-label="照片 8"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_ztpv6onf7ek_ChatGPT_Image_2026_7_5____07_13_22__6_.png?alt=media&amp;token=7c1b7517-0169-4168-b2e9-50695edb9b7a" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 8" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_q8p1ilgz5j_ChatGPT_Image_2026_7_5____07_13_22__7_.png?alt=media&amp;token=af810ded-723f-4eda-b9d5-bc33e81e1bca" aria-label="照片 9"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_q8p1ilgz5j_ChatGPT_Image_2026_7_5____07_13_22__7_.png?alt=media&amp;token=af810ded-723f-4eda-b9d5-bc33e81e1bca" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 9" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_kmcv47m43k_ChatGPT_Image_2026_7_5____07_13_23__8_.png?alt=media&amp;token=6094e28d-3a96-472e-861e-01a3f5b5ef09" aria-label="照片 10"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_kmcv47m43k_ChatGPT_Image_2026_7_5____07_13_23__8_.png?alt=media&amp;token=6094e28d-3a96-472e-861e-01a3f5b5ef09" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 10" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_2pzy3woqs44_ChatGPT_Image_2026_7_5____07_13_23__10_.png?alt=media&amp;token=68d8cbfd-a115-41d7-8ec9-842d115f553d" aria-label="照片 11"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_2pzy3woqs44_ChatGPT_Image_2026_7_5____07_13_23__10_.png?alt=media&amp;token=68d8cbfd-a115-41d7-8ec9-842d115f553d" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 11" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_q7pz9tnlib_ChatGPT_Image_2026_7_5____07_16_46__1_.png?alt=media&amp;token=971ec56d-a349-438f-a56d-255768877d5f" aria-label="照片 12"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_q7pz9tnlib_ChatGPT_Image_2026_7_5____07_16_46__1_.png?alt=media&amp;token=971ec56d-a349-438f-a56d-255768877d5f" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 12" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_f660fl1tkxm_ChatGPT_Image_2026_7_5____07_16_46__2_.png?alt=media&amp;token=d4c71d9b-6784-4e01-abb2-c376b6a0b8f9" aria-label="照片 13"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_f660fl1tkxm_ChatGPT_Image_2026_7_5____07_16_46__2_.png?alt=media&amp;token=d4c71d9b-6784-4e01-abb2-c376b6a0b8f9" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 13" loading="lazy" decoding="async"></button></div>
+        <div class="g-thumbs"><button type="button" class="thumb is-active" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_5ko93q6eubb_ChatGPT_Image_2026_7_5____07_13_23__9_.png?alt=media&amp;token=fe915636-bf31-4645-9cb8-f031e5ce5410" data-src="/thumbs/75dc60a51006d89e6fc6.webp" aria-label="照片 1"><img src="/thumbs/75dc60a51006d89e6fc6.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 1" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652806_sdzhg28zob_ChatGPT_Image_2026_7_5____07_16_46__3_.png?alt=media&amp;token=fe39130b-861f-45b8-8546-2ed5c4769a85" data-src="/thumbs/f533efc1a08ea0a8defc.webp" aria-label="照片 2"><img src="/thumbs/f533efc1a08ea0a8defc.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 2" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_xwtch6q8j4_ChatGPT_Image_2026_7_5____07_13_21__1_.png?alt=media&amp;token=7b8b976c-55be-4da4-84e1-5ecbd42944ca" data-src="/thumbs/e6a62923a75446ccf1c9.webp" aria-label="照片 3"><img src="/thumbs/e6a62923a75446ccf1c9.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 3" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_94jjhj9nnnj_ChatGPT_Image_2026_7_5____07_13_21__2_.png?alt=media&amp;token=b80cce2f-015a-428a-ab13-11d863adea8e" data-src="/thumbs/2589632b71cf5cd9c698.webp" aria-label="照片 4"><img src="/thumbs/2589632b71cf5cd9c698.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 4" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_do1as5hu3p6_ChatGPT_Image_2026_7_5____07_13_21__3_.png?alt=media&amp;token=b40d677b-8585-4004-a7ef-43819be6cb3b" data-src="/thumbs/7b2c38786c8160b7a80c.webp" aria-label="照片 5"><img src="/thumbs/7b2c38786c8160b7a80c.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_6xjescjs1lf_ChatGPT_Image_2026_7_5____07_13_22__4_.png?alt=media&amp;token=4a9e4753-d2aa-44c3-9623-432d4c2aa62e" data-src="/thumbs/0c87f37834b9ab735b4a.webp" aria-label="照片 6"><img src="/thumbs/0c87f37834b9ab735b4a.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 6" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_luewsba4ie_ChatGPT_Image_2026_7_5____07_13_22__5_.png?alt=media&amp;token=31fc4216-baac-44f9-b612-7208037d7acf" data-src="/thumbs/17909d0500dae09903b7.webp" aria-label="照片 7"><img src="/thumbs/17909d0500dae09903b7.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 7" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_ztpv6onf7ek_ChatGPT_Image_2026_7_5____07_13_22__6_.png?alt=media&amp;token=7c1b7517-0169-4168-b2e9-50695edb9b7a" data-src="/thumbs/172621179e7ac4605eb1.webp" aria-label="照片 8"><img src="/thumbs/172621179e7ac4605eb1.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 8" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_q8p1ilgz5j_ChatGPT_Image_2026_7_5____07_13_22__7_.png?alt=media&amp;token=af810ded-723f-4eda-b9d5-bc33e81e1bca" data-src="/thumbs/e4543f79c9682c147b2d.webp" aria-label="照片 9"><img src="/thumbs/e4543f79c9682c147b2d.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 9" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_kmcv47m43k_ChatGPT_Image_2026_7_5____07_13_23__8_.png?alt=media&amp;token=6094e28d-3a96-472e-861e-01a3f5b5ef09" data-src="/thumbs/0353d3e65309cc5187e5.webp" aria-label="照片 10"><img src="/thumbs/0353d3e65309cc5187e5.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 10" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_2pzy3woqs44_ChatGPT_Image_2026_7_5____07_13_23__10_.png?alt=media&amp;token=68d8cbfd-a115-41d7-8ec9-842d115f553d" data-src="/thumbs/99c0c1f076adbf77aac7.webp" aria-label="照片 11"><img src="/thumbs/99c0c1f076adbf77aac7.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 11" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_q7pz9tnlib_ChatGPT_Image_2026_7_5____07_16_46__1_.png?alt=media&amp;token=971ec56d-a349-438f-a56d-255768877d5f" data-src="/thumbs/de2fa6c797c546ea4d9b.webp" aria-label="照片 12"><img src="/thumbs/de2fa6c797c546ea4d9b.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 12" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_f660fl1tkxm_ChatGPT_Image_2026_7_5____07_16_46__2_.png?alt=media&amp;token=d4c71d9b-6784-4e01-abb2-c376b6a0b8f9" data-src="/thumbs/e298ba2ea95867aa15aa.webp" aria-label="照片 13"><img src="/thumbs/e298ba2ea95867aa15aa.webp" alt="Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙 實拍 13" loading="lazy" decoding="async"></button></div>
       </div>
       <div class="info">
         <div class="brand-line">Panerai 沛納海</div>
@@ -246,11 +256,18 @@ PAM00569 最迷人的地方，就是它的 左冠 Destro 設計。護橋與錶�
           <a class="btn btn-gold" href="/#contact" id="inquireBtn"><i data-lucide="message-square"></i>私訊預約同款／調貨</a>
           <a class="btn btn-ghost" href="/#collection"><i data-lucide="arrow-left"></i>返回精選</a>
         </div>
+        <div class="contact-row">
+          <a href="https://www.facebook.com/profile.php?id=61590091392593" data-link="messenger" target="_blank" rel="noopener">Messenger</a>
+          <a href="https://www.facebook.com/profile.php?id=61590091392593" data-link="fb-marketplace" target="_blank" rel="noopener">FB Marketplace</a>
+          <a href="https://www.instagram.com/barthonwatch" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://line.me/R/ti/p/~barthchen" data-link="line" target="_blank" rel="noopener">LINE</a>
+          <a href="tel:0930869399" data-link="phone">電話</a>
+        </div>
         <div class="share">
           <span class="share-label">分享</span>
-          <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fpanerai-pam00569%2F" target="_blank" rel="noopener">FB</a>
-          <a class="share-btn" href="https://social-plugin.line.me/lineit/share?url=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fpanerai-pam00569%2F&text=Panerai%20%E6%B2%9B%E7%B4%8D%E6%B5%B7%20PANERAI%20PAM00569%20%E5%85%A8%E9%88%A6%E5%B7%A6%E5%86%A0%E9%99%90%E9%87%8F%E6%AC%BE%EF%BD%9C%E5%B7%B4%E9%BB%8E%E4%B8%81%E7%B4%8B%E9%9D%A2%EF%BD%9C%E5%A4%A7%E5%85%A8%E5%A5%97%E5%90%AB%E9%85%B8%E7%B4%99%20%E4%BA%8C%E6%89%8B%EF%BD%9CBarthON%20%E9%90%98%E9%8C%B6%20%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8%E5%AF%A6%E6%8B%8D" target="_blank" rel="noopener">LINE</a>
-          <button class="share-btn" type="button" id="copyLink">複製連結</button>
+          <a class="share-btn" data-share="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fpanerai-pam00569%2F" target="_blank" rel="noopener">FB</a>
+          <a class="share-btn" data-share="line" href="https://social-plugin.line.me/lineit/share?url=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fpanerai-pam00569%2F&text=Panerai%20%E6%B2%9B%E7%B4%8D%E6%B5%B7%20PANERAI%20PAM00569%20%E5%85%A8%E9%88%A6%E5%B7%A6%E5%86%A0%E9%99%90%E9%87%8F%E6%AC%BE%EF%BD%9C%E5%B7%B4%E9%BB%8E%E4%B8%81%E7%B4%8B%E9%9D%A2%EF%BD%9C%E5%A4%A7%E5%85%A8%E5%A5%97%E5%90%AB%E9%85%B8%E7%B4%99%20%E4%BA%8C%E6%89%8B%EF%BD%9CBarthON%20%E9%90%98%E9%8C%B6%20%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8%E5%AF%A6%E6%8B%8D" target="_blank" rel="noopener">LINE</a>
+          <button class="share-btn" type="button" data-share="copy" id="copyLink">複製連結</button>
         </div>
       </div>
     </div>
@@ -266,7 +283,7 @@ PAM00569 最迷人的地方，就是它的 左冠 Destro 設計。護橋與錶�
     </div>
     <div class="similar-grid">
       <a class="scard" href="/watches/zenith-chronomaster-sport-18k-18-3101-3600-21-m3100/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/e9a69b063318b9f7ca89.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f'"></div>
         <div class="scard-body">
           <div class="scard-brand">ZENITH 真力時</div>
           <div class="scard-name">CHRONOMASTER SPORT 18K玫瑰金</div>
@@ -274,7 +291,7 @@ PAM00569 最迷人的地方，就是它的 左冠 Destro 設計。護橋與錶�
         </div>
       </a>
       <a class="scard" href="/watches/omega-seamaster-planet-ocean-600m-worldtimer-215-92-46-22-01-006/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752527986_zdz7p30jh7p_01.jpg?alt=media&amp;token=655fc7e2-627f-4777-8138-40ef5371711b" alt="OMEGA 歐米茄 Seamaster Planet Ocean 600M Worldtimer 綠松石藍" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/2224825a4746993ae9e6.webp" alt="OMEGA 歐米茄 Seamaster Planet Ocean 600M Worldtimer 綠松石藍" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752527986_zdz7p30jh7p_01.jpg?alt=media&amp;token=655fc7e2-627f-4777-8138-40ef5371711b'"></div>
         <div class="scard-body">
           <div class="scard-brand">OMEGA 歐米茄</div>
           <div class="scard-name">Seamaster Planet Ocean 600M Worldtimer 綠松石藍</div>
@@ -282,7 +299,7 @@ PAM00569 最迷人的地方，就是它的 左冠 Destro 設計。護橋與錶�
         </div>
       </a>
       <a class="scard" href="/watches/emile-chouriet-challenger-deep-08-1169-g-6-aw-e8/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752358746_qx8orcf72d_01.jpg?alt=media&amp;token=efe057f0-d35c-4c82-85a9-a33e60e7321b" alt="EMILE CHOURIET 艾米龍 Challenger Deep 綠面潛水錶" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/7e3f4fa6d7d00c23eea5.webp" alt="EMILE CHOURIET 艾米龍 Challenger Deep 綠面潛水錶" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752358746_qx8orcf72d_01.jpg?alt=media&amp;token=efe057f0-d35c-4c82-85a9-a33e60e7321b'"></div>
         <div class="scard-body">
           <div class="scard-brand">EMILE CHOURIET 艾米龍</div>
           <div class="scard-name">Challenger Deep 綠面潛水錶</div>
@@ -290,7 +307,7 @@ PAM00569 最迷人的地方，就是它的 左冠 Destro 設計。護橋與錶�
         </div>
       </a>
       <a class="scard" href="/watches/omega-aqua-terra-worldtimer-titanium-grade-5-220-92-43-22-99-001/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790740179906_qr5rdq8r56_01.jpg?alt=media&amp;token=be616801-861c-4d5f-b99e-5866e354b4dc" alt="OMEGA 歐米茄 Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/d7943e89c72bfeaac78e.webp" alt="OMEGA 歐米茄 Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790740179906_qr5rdq8r56_01.jpg?alt=media&amp;token=be616801-861c-4d5f-b99e-5866e354b4dc'"></div>
         <div class="scard-body">
           <div class="scard-brand">OMEGA 歐米茄</div>
           <div class="scard-name">Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤</div>
@@ -302,6 +319,14 @@ PAM00569 最迷人的地方，就是它的 左冠 Destro 設計。護橋與錶�
   </div>
 </section>
 </main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="關閉">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一張">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -325,7 +350,25 @@ PAM00569 最迷人的地方，就是它的 左冠 Destro 設計。護橋與錶�
   const WATCH_ID = "w1783250764154";
   const WATCH_BRAND = "Panerai 沛納海";
   const WATCH_NAME = "PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙";
+  const WATCH_REF = "PAM00569";
+  const SALE_STATE = "sold";
+  const PRICE_NUM = 188000;
+  const GALLERY = ["https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_5ko93q6eubb_ChatGPT_Image_2026_7_5____07_13_23__9_.png?alt=media&token=fe915636-bf31-4645-9cb8-f031e5ce5410","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652806_sdzhg28zob_ChatGPT_Image_2026_7_5____07_16_46__3_.png?alt=media&token=fe39130b-861f-45b8-8546-2ed5c4769a85","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_xwtch6q8j4_ChatGPT_Image_2026_7_5____07_13_21__1_.png?alt=media&token=7b8b976c-55be-4da4-84e1-5ecbd42944ca","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_94jjhj9nnnj_ChatGPT_Image_2026_7_5____07_13_21__2_.png?alt=media&token=b80cce2f-015a-428a-ab13-11d863adea8e","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652808_do1as5hu3p6_ChatGPT_Image_2026_7_5____07_13_21__3_.png?alt=media&token=b40d677b-8585-4004-a7ef-43819be6cb3b","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_6xjescjs1lf_ChatGPT_Image_2026_7_5____07_13_22__4_.png?alt=media&token=4a9e4753-d2aa-44c3-9623-432d4c2aa62e","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_luewsba4ie_ChatGPT_Image_2026_7_5____07_13_22__5_.png?alt=media&token=31fc4216-baac-44f9-b612-7208037d7acf","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652809_ztpv6onf7ek_ChatGPT_Image_2026_7_5____07_13_22__6_.png?alt=media&token=7c1b7517-0169-4168-b2e9-50695edb9b7a","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_q8p1ilgz5j_ChatGPT_Image_2026_7_5____07_13_22__7_.png?alt=media&token=af810ded-723f-4eda-b9d5-bc33e81e1bca","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652810_kmcv47m43k_ChatGPT_Image_2026_7_5____07_13_23__8_.png?alt=media&token=6094e28d-3a96-472e-861e-01a3f5b5ef09","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_2pzy3woqs44_ChatGPT_Image_2026_7_5____07_13_23__10_.png?alt=media&token=68d8cbfd-a115-41d7-8ec9-842d115f553d","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_q7pz9tnlib_ChatGPT_Image_2026_7_5____07_16_46__1_.png?alt=media&token=971ec56d-a349-438f-a56d-255768877d5f","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1783250652811_f660fl1tkxm_ChatGPT_Image_2026_7_5____07_16_46__2_.png?alt=media&token=d4c71d9b-6784-4e01-abb2-c376b6a0b8f9"];
+  const ITEM_NAME = "Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙";
   const INQUIRE = "Panerai 沛納海 PANERAI PAM00569 全鈦左冠限量款｜巴黎丁紋面｜大全套含酸紙";
+
+  window.__ga4ActiveItem = { item_id: WATCH_ID, item_name: ITEM_NAME };
+
+  if (window.__ga4 && window.__ga4.trackViewItem) {
+    window.__ga4.trackViewItem({
+      item_id: WATCH_ID,
+      item_name: ITEM_NAME,
+      item_brand: WATCH_BRAND,
+      item_variant: WATCH_REF || undefined,
+      price: PRICE_NUM,
+      sale_state: SALE_STATE
+    });
+  }
 
   try {
     const app = initializeApp(firebaseConfig);
@@ -339,27 +382,87 @@ PAM00569 最迷人的地方，就是它的 左冠 Destro 設計。護橋與錶�
     console.warn('analytics init failed', e);
   }
 
-  // 縮圖切換
+  // 縮圖列：切換主圖顯示（仍用輕量圖）；點主圖開 lightbox 用原圖
   document.querySelectorAll('.thumb').forEach((btn) => {
     btn.addEventListener('click', () => {
       const src = btn.getAttribute('data-src');
+      const full = btn.getAttribute('data-full');
       const main = document.getElementById('mainImg');
-      if (main && src) main.src = src;
+      if (main && src) { main.src = src; if (full) main.dataset.full = full; }
       document.querySelectorAll('.thumb').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
     });
   });
 
-  const copyBtn = document.getElementById('copyLink');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href); copyBtn.textContent = '已複製'; }
-      catch (_) { copyBtn.textContent = '請手動複製'; }
-      setTimeout(() => { copyBtn.textContent = '複製連結'; }, 1800);
-    });
+  // lightbox：永遠載入原圖
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCount = document.getElementById('lbCount');
+  let lbIdx = 0;
+  function lbShow() {
+    lbImg.src = GALLERY[lbIdx] || '';
+    lbCount.textContent = (lbIdx + 1) + ' / ' + GALLERY.length;
   }
+  function openLightbox(idx) {
+    if (!GALLERY.length) return;
+    lbIdx = idx || 0;
+    const multi = GALLERY.length > 1;
+    document.getElementById('lbPrev').style.display = multi ? 'grid' : 'none';
+    document.getElementById('lbNext').style.display = multi ? 'grid' : 'none';
+    lbCount.style.display = multi ? 'block' : 'none';
+    lbShow();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    if (window.__ga4 && window.__ga4.trackImageView) {
+      window.__ga4.trackImageView({ item_id: WATCH_ID, item_name: ITEM_NAME });
+    }
+  }
+  document.getElementById('gMain').addEventListener('click', () => {
+    const full = document.getElementById('mainImg').dataset.full;
+    const idx = Math.max(0, GALLERY.indexOf(full));
+    openLightbox(idx);
+  });
+  document.getElementById('lbClose').onclick = () => {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  };
+  document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx - 1 + GALLERY.length) % GALLERY.length; lbShow(); };
+  document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx + 1) % GALLERY.length; lbShow(); };
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) document.getElementById('lbClose').click(); });
 
-  // 帶回詢問錶款到首頁（sessionStorage）
+  // share
+  const shareMethod = { fb: 'facebook', line: 'line', copy: 'copy_link' };
+  document.querySelectorAll('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const kind = btn.getAttribute('data-share');
+      if (window.__ga4 && window.__ga4.trackShare) {
+        window.__ga4.trackShare({ method: shareMethod[kind] || kind, item_id: WATCH_ID });
+      }
+      if (kind === 'copy') {
+        try { await navigator.clipboard.writeText(location.href); btn.textContent = '已複製'; }
+        catch (_) { btn.textContent = '請手動複製'; }
+        setTimeout(() => { btn.textContent = '複製連結'; }, 1800);
+      }
+    });
+  });
+
+  // contact_click
+  const contactMethodMap = {
+    'fb-marketplace': 'fb_marketplace',
+    messenger: 'messenger',
+    line: 'line',
+    instagram: 'instagram',
+    phone: 'phone'
+  };
+  document.querySelectorAll('[data-link]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const method = contactMethodMap[a.getAttribute('data-link')];
+      if (method && window.__ga4 && window.__ga4.trackContactClick) {
+        window.__ga4.trackContactClick({ method, item_id: WATCH_ID, item_name: ITEM_NAME });
+      }
+    });
+  });
+
   const inq = document.getElementById('inquireBtn');
   if (inq) {
     inq.addEventListener('click', () => {

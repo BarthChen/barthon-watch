@@ -121,6 +121,16 @@
   .scard-price{font-family:var(--serif-en);color:var(--gold-bright);font-size:16px}
   .similar-more{margin-top:22px}
   .similar-more a{color:var(--gold);letter-spacing:.06em}
+  .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .contact-row a{font-size:12px;letter-spacing:.06em;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft)}
+  .contact-row a:hover{border-color:var(--gold);color:var(--gold-bright)}
+  .g-main{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(3,5,8,.95)}
+  .lightbox.open{display:flex}
+  .lb-img{max-width:92vw;max-height:88vh;object-fit:contain}
+  .lb-btn{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:rgba(7,11,16,.72);border:1px solid var(--line-strong);border-radius:50%;color:var(--ink);cursor:pointer}
+  .lb-close{top:20px;right:20px}.lb-prev{left:24px;top:50%;transform:translateY(-50%)}.lb-next{right:24px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ink-soft);background:rgba(7,11,16,.72);padding:6px 14px;border-radius:20px}
   footer.site{border-top:1px solid var(--line);padding:40px 0 28px;color:var(--muted);font-size:13px}
   .foot-brand .mark{font-family:var(--serif-en);font-size:22px;color:var(--ink);margin-bottom:8px}
   .foot-brand .mark em{color:var(--gold);font-style:normal}
@@ -163,20 +173,20 @@
   <section class="product">
     <div class="wrap product-grid">
       <div class="gallery">
-        <div class="g-main" id="gMain">
-          <img id="mainImg" src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍">
+        <div class="g-main" id="gMain" title="點擊放大原圖">
+          <img id="mainImg" src="/thumbs/e9a69b063318b9f7ca89.webp" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.onerror=null;this.src=this.dataset.full}">
           
         </div>
-        <div class="g-thumbs"><button type="button" class="thumb is-active" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f" aria-label="照片 1"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 1" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723180817_yakion5znzm_10-dial-macro-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=3e6da0f5-40bc-45d9-b2dc-1af5d6b34a2b" aria-label="照片 2"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723180817_yakion5znzm_10-dial-macro-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=3e6da0f5-40bc-45d9-b2dc-1af5d6b34a2b" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 2" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723179990_8vskjbaxufn_09-dial-close-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=637f0343-83a1-4f85-8fa7-842cce2a361b" aria-label="照片 3"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723179990_8vskjbaxufn_09-dial-close-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=637f0343-83a1-4f85-8fa7-842cce2a361b" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 3" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723179162_swas56xp7q_03-hand-front-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=25adaf9e-b00d-4324-b743-ccee6903799b" aria-label="照片 4"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723179162_swas56xp7q_03-hand-front-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=25adaf9e-b00d-4324-b743-ccee6903799b" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 4" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723181648_yv1jf6gundo_05-case-side-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=b2c43fea-12a8-4280-ad10-bee3f6c7d3a3" aria-label="照片 5"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723181648_yv1jf6gundo_05-case-side-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=b2c43fea-12a8-4280-ad10-bee3f6c7d3a3" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 5" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723182727_d1e07nw9ilc_02-wrist-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=5f1147a8-4ed7-430b-93fc-0e130bb2b45b" aria-label="照片 6"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723182727_d1e07nw9ilc_02-wrist-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=5f1147a8-4ed7-430b-93fc-0e130bb2b45b" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723185176_nptaoh4ndf8_08-caseback-2-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=59b906da-a4d8-4d81-bb98-7a5896b78374" aria-label="照片 7"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723185176_nptaoh4ndf8_08-caseback-2-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=59b906da-a4d8-4d81-bb98-7a5896b78374" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 7" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723183952_06cd352pentt_07-caseback-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=ab3c0276-7394-4014-89fb-55d6a7bdda59" aria-label="照片 8"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723183952_06cd352pentt_07-caseback-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=ab3c0276-7394-4014-89fb-55d6a7bdda59" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 8" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723186404_6cnb6i932cl_01-bracelet-clasp-wrist-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=6a56cbdf-773b-4253-b441-2419f0cf238e" aria-label="照片 9"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723186404_6cnb6i932cl_01-bracelet-clasp-wrist-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=6a56cbdf-773b-4253-b441-2419f0cf238e" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 9" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723187566_fdfnozvsfbj_06-clasp-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=8d1fee87-f925-4720-a9c8-0141652f360d" aria-label="照片 10"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723187566_fdfnozvsfbj_06-clasp-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=8d1fee87-f925-4720-a9c8-0141652f360d" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 10" loading="lazy" decoding="async"></button></div>
+        <div class="g-thumbs"><button type="button" class="thumb is-active" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f" data-src="/thumbs/e9a69b063318b9f7ca89.webp" aria-label="照片 1"><img src="/thumbs/e9a69b063318b9f7ca89.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 1" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723180817_yakion5znzm_10-dial-macro-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=3e6da0f5-40bc-45d9-b2dc-1af5d6b34a2b" data-src="/thumbs/1a3550727fd4a495cba5.webp" aria-label="照片 2"><img src="/thumbs/1a3550727fd4a495cba5.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 2" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723179990_8vskjbaxufn_09-dial-close-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=637f0343-83a1-4f85-8fa7-842cce2a361b" data-src="/thumbs/5668d86437b66d208b41.webp" aria-label="照片 3"><img src="/thumbs/5668d86437b66d208b41.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 3" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723179162_swas56xp7q_03-hand-front-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=25adaf9e-b00d-4324-b743-ccee6903799b" data-src="/thumbs/0f0d66f199c2990c5c2b.webp" aria-label="照片 4"><img src="/thumbs/0f0d66f199c2990c5c2b.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 4" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723181648_yv1jf6gundo_05-case-side-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=b2c43fea-12a8-4280-ad10-bee3f6c7d3a3" data-src="/thumbs/d2eede0961d43f7b802d.webp" aria-label="照片 5"><img src="/thumbs/d2eede0961d43f7b802d.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723182727_d1e07nw9ilc_02-wrist-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=5f1147a8-4ed7-430b-93fc-0e130bb2b45b" data-src="/thumbs/03c427450384477f406f.webp" aria-label="照片 6"><img src="/thumbs/03c427450384477f406f.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 6" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723185176_nptaoh4ndf8_08-caseback-2-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=59b906da-a4d8-4d81-bb98-7a5896b78374" data-src="/thumbs/c7b5db78aaacc0ec886b.webp" aria-label="照片 7"><img src="/thumbs/c7b5db78aaacc0ec886b.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 7" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723183952_06cd352pentt_07-caseback-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=ab3c0276-7394-4014-89fb-55d6a7bdda59" data-src="/thumbs/6f771de232ce9cb35c9c.webp" aria-label="照片 8"><img src="/thumbs/6f771de232ce9cb35c9c.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 8" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723186404_6cnb6i932cl_01-bracelet-clasp-wrist-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=6a56cbdf-773b-4253-b441-2419f0cf238e" data-src="/thumbs/f23141bfdec76f472612.webp" aria-label="照片 9"><img src="/thumbs/f23141bfdec76f472612.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 9" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723187566_fdfnozvsfbj_06-clasp-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=8d1fee87-f925-4720-a9c8-0141652f360d" data-src="/thumbs/1f1c7335352e9d2fcfe7.webp" aria-label="照片 10"><img src="/thumbs/1f1c7335352e9d2fcfe7.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金 實拍 10" loading="lazy" decoding="async"></button></div>
       </div>
       <div class="info">
         <div class="brand-line">ZENITH 真力時</div>
@@ -217,11 +227,18 @@
           <a class="btn btn-gold" href="/#contact" id="inquireBtn"><i data-lucide="message-square"></i>私訊詢問此錶</a>
           <a class="btn btn-ghost" href="/#collection"><i data-lucide="arrow-left"></i>返回精選</a>
         </div>
+        <div class="contact-row">
+          <a href="https://www.facebook.com/profile.php?id=61590091392593" data-link="messenger" target="_blank" rel="noopener">Messenger</a>
+          <a href="https://www.facebook.com/profile.php?id=61590091392593" data-link="fb-marketplace" target="_blank" rel="noopener">FB Marketplace</a>
+          <a href="https://www.instagram.com/barthonwatch" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://line.me/R/ti/p/~barthchen" data-link="line" target="_blank" rel="noopener">LINE</a>
+          <a href="tel:0930869399" data-link="phone">電話</a>
+        </div>
         <div class="share">
           <span class="share-label">分享</span>
-          <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fzenith-chronomaster-sport-18k-18-3101-3600-21-m3100%2F" target="_blank" rel="noopener">FB</a>
-          <a class="share-btn" href="https://social-plugin.line.me/lineit/share?url=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fzenith-chronomaster-sport-18k-18-3101-3600-21-m3100%2F&text=ZENITH%20%E7%9C%9F%E5%8A%9B%E6%99%82%20CHRONOMASTER%20SPORT%2018K%E7%8E%AB%E7%91%B0%E9%87%91%2018.3101.3600%2F21.M3100%20%E4%BA%8C%E6%89%8B%EF%BD%9CBarthON%20%E9%90%98%E9%8C%B6%20%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8%E5%AF%A6%E6%8B%8D" target="_blank" rel="noopener">LINE</a>
-          <button class="share-btn" type="button" id="copyLink">複製連結</button>
+          <a class="share-btn" data-share="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fzenith-chronomaster-sport-18k-18-3101-3600-21-m3100%2F" target="_blank" rel="noopener">FB</a>
+          <a class="share-btn" data-share="line" href="https://social-plugin.line.me/lineit/share?url=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fzenith-chronomaster-sport-18k-18-3101-3600-21-m3100%2F&text=ZENITH%20%E7%9C%9F%E5%8A%9B%E6%99%82%20CHRONOMASTER%20SPORT%2018K%E7%8E%AB%E7%91%B0%E9%87%91%2018.3101.3600%2F21.M3100%20%E4%BA%8C%E6%89%8B%EF%BD%9CBarthON%20%E9%90%98%E9%8C%B6%20%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8%E5%AF%A6%E6%8B%8D" target="_blank" rel="noopener">LINE</a>
+          <button class="share-btn" type="button" data-share="copy" id="copyLink">複製連結</button>
         </div>
       </div>
     </div>
@@ -229,6 +246,14 @@
 
   
 </main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="關閉">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一張">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -252,7 +277,25 @@
   const WATCH_ID = "w1793723248859";
   const WATCH_BRAND = "ZENITH 真力時";
   const WATCH_NAME = "CHRONOMASTER SPORT 18K玫瑰金";
+  const WATCH_REF = "18.3101.3600/21.M3100";
+  const SALE_STATE = "sale";
+  const PRICE_NUM = 908000;
+  const GALLERY = ["https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723180817_yakion5znzm_10-dial-macro-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&token=3e6da0f5-40bc-45d9-b2dc-1af5d6b34a2b","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723179990_8vskjbaxufn_09-dial-close-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&token=637f0343-83a1-4f85-8fa7-842cce2a361b","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723179162_swas56xp7q_03-hand-front-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&token=25adaf9e-b00d-4324-b743-ccee6903799b","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723181648_yv1jf6gundo_05-case-side-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&token=b2c43fea-12a8-4280-ad10-bee3f6c7d3a3","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723182727_d1e07nw9ilc_02-wrist-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&token=5f1147a8-4ed7-430b-93fc-0e130bb2b45b","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723185176_nptaoh4ndf8_08-caseback-2-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&token=59b906da-a4d8-4d81-bb98-7a5896b78374","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723183952_06cd352pentt_07-caseback-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&token=ab3c0276-7394-4014-89fb-55d6a7bdda59","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723186404_6cnb6i932cl_01-bracelet-clasp-wrist-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&token=6a56cbdf-773b-4253-b441-2419f0cf238e","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723187566_fdfnozvsfbj_06-clasp-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&token=8d1fee87-f925-4720-a9c8-0141652f360d"];
+  const ITEM_NAME = "ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金";
   const INQUIRE = "ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金";
+
+  window.__ga4ActiveItem = { item_id: WATCH_ID, item_name: ITEM_NAME };
+
+  if (window.__ga4 && window.__ga4.trackViewItem) {
+    window.__ga4.trackViewItem({
+      item_id: WATCH_ID,
+      item_name: ITEM_NAME,
+      item_brand: WATCH_BRAND,
+      item_variant: WATCH_REF || undefined,
+      price: PRICE_NUM,
+      sale_state: SALE_STATE
+    });
+  }
 
   try {
     const app = initializeApp(firebaseConfig);
@@ -266,27 +309,87 @@
     console.warn('analytics init failed', e);
   }
 
-  // 縮圖切換
+  // 縮圖列：切換主圖顯示（仍用輕量圖）；點主圖開 lightbox 用原圖
   document.querySelectorAll('.thumb').forEach((btn) => {
     btn.addEventListener('click', () => {
       const src = btn.getAttribute('data-src');
+      const full = btn.getAttribute('data-full');
       const main = document.getElementById('mainImg');
-      if (main && src) main.src = src;
+      if (main && src) { main.src = src; if (full) main.dataset.full = full; }
       document.querySelectorAll('.thumb').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
     });
   });
 
-  const copyBtn = document.getElementById('copyLink');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href); copyBtn.textContent = '已複製'; }
-      catch (_) { copyBtn.textContent = '請手動複製'; }
-      setTimeout(() => { copyBtn.textContent = '複製連結'; }, 1800);
-    });
+  // lightbox：永遠載入原圖
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCount = document.getElementById('lbCount');
+  let lbIdx = 0;
+  function lbShow() {
+    lbImg.src = GALLERY[lbIdx] || '';
+    lbCount.textContent = (lbIdx + 1) + ' / ' + GALLERY.length;
   }
+  function openLightbox(idx) {
+    if (!GALLERY.length) return;
+    lbIdx = idx || 0;
+    const multi = GALLERY.length > 1;
+    document.getElementById('lbPrev').style.display = multi ? 'grid' : 'none';
+    document.getElementById('lbNext').style.display = multi ? 'grid' : 'none';
+    lbCount.style.display = multi ? 'block' : 'none';
+    lbShow();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    if (window.__ga4 && window.__ga4.trackImageView) {
+      window.__ga4.trackImageView({ item_id: WATCH_ID, item_name: ITEM_NAME });
+    }
+  }
+  document.getElementById('gMain').addEventListener('click', () => {
+    const full = document.getElementById('mainImg').dataset.full;
+    const idx = Math.max(0, GALLERY.indexOf(full));
+    openLightbox(idx);
+  });
+  document.getElementById('lbClose').onclick = () => {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  };
+  document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx - 1 + GALLERY.length) % GALLERY.length; lbShow(); };
+  document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx + 1) % GALLERY.length; lbShow(); };
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) document.getElementById('lbClose').click(); });
 
-  // 帶回詢問錶款到首頁（sessionStorage）
+  // share
+  const shareMethod = { fb: 'facebook', line: 'line', copy: 'copy_link' };
+  document.querySelectorAll('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const kind = btn.getAttribute('data-share');
+      if (window.__ga4 && window.__ga4.trackShare) {
+        window.__ga4.trackShare({ method: shareMethod[kind] || kind, item_id: WATCH_ID });
+      }
+      if (kind === 'copy') {
+        try { await navigator.clipboard.writeText(location.href); btn.textContent = '已複製'; }
+        catch (_) { btn.textContent = '請手動複製'; }
+        setTimeout(() => { btn.textContent = '複製連結'; }, 1800);
+      }
+    });
+  });
+
+  // contact_click
+  const contactMethodMap = {
+    'fb-marketplace': 'fb_marketplace',
+    messenger: 'messenger',
+    line: 'line',
+    instagram: 'instagram',
+    phone: 'phone'
+  };
+  document.querySelectorAll('[data-link]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const method = contactMethodMap[a.getAttribute('data-link')];
+      if (method && window.__ga4 && window.__ga4.trackContactClick) {
+        window.__ga4.trackContactClick({ method, item_id: WATCH_ID, item_name: ITEM_NAME });
+      }
+    });
+  });
+
   const inq = document.getElementById('inquireBtn');
   if (inq) {
     inq.addEventListener('click', () => {

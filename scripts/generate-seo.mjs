@@ -6,19 +6,22 @@
  * 拉出已上架腕錶，產生：
  *   - public/watches/<slug>/index.html
  *   - public/sitemap.xml
- *   - 注入 public/index.html 的 slug map / ItemList / 靜態連結清單
+ *   - public/thumbs/*.webp（列表用輕量縮圖）
+ *   - 注入 public/index.html 的 slug map / ItemList / 靜態連結 / thumb map
  *
- * 零 npm 依賴；Node 18+ 的原生 fetch 即可。CI 部署前執行。
+ * 零 npm 依賴；Node 18+ 的原生 fetch + 系統 ffmpeg。CI 部署前執行。
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { generateThumbMap } from './lib-thumbs.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 const WATCHES_DIR = path.join(PUBLIC, 'watches');
+const THUMBS_DIR = path.join(PUBLIC, 'thumbs');
 const SITE = 'https://barthon-watch.web.app';
 const PROJECT = 'barthon-watch';
 const DATABASE = 'barthon';
@@ -27,9 +30,19 @@ const IG_PAGE = 'https://www.instagram.com/barthonwatch';
 
 const MARKERS = {
   slugMap: ['<!-- SEO_SLUG_MAP_START -->', '<!-- SEO_SLUG_MAP_END -->'],
+  thumbMap: ['<!-- SEO_THUMB_MAP_START -->', '<!-- SEO_THUMB_MAP_END -->'],
   itemList: ['<!-- SEO_ITEMLIST_START -->', '<!-- SEO_ITEMLIST_END -->'],
   watchLinks: ['<!-- SEO_WATCH_LINKS_START -->', '<!-- SEO_WATCH_LINKS_END -->'],
 };
+
+/** @type {Record<string, string>} */
+let THUMB_MAP = {};
+
+/** @param {string} [url] */
+function thumbOf(url) {
+  if (!url) return '';
+  return THUMB_MAP[url] || url;
+}
 
 // ---------------------------------------------------------------------------
 // Firestore REST helpers
@@ -326,8 +339,10 @@ function renderWatchPage(w, similar) {
   const desc = pageDescription(w);
   const url = `${SITE}/watches/${w.slug}/`;
   const images = Array.isArray(w.images) ? w.images.filter(Boolean) : [];
-  const primary = images[0] || `${SITE}/og-image.png`;
+  const primaryFull = images[0] || `${SITE}/og-image.png`;
+  const primary = thumbOf(primaryFull) || primaryFull; // 頁面顯示用縮圖；og:image 仍用原圖
   const priceDisp = formatPriceDisplay(w.price);
+  const priceNum = parsePriceNumber(w.price);
   const jsonLd = buildJsonLd(w);
   const set = w.set || {};
   const accParts = [];
@@ -362,10 +377,10 @@ function renderWatchPage(w, similar) {
   ].filter(Boolean);
 
   const thumbs = images
-    .map(
-      (src, i) =>
-        `<button type="button" class="thumb${i === 0 ? ' is-active' : ''}" data-src="${escapeHtml(src)}" aria-label="照片 ${i + 1}"><img src="${escapeHtml(src)}" alt="${escapeHtml(w.brand)} ${escapeHtml(w.name)} 實拍 ${i + 1}" loading="lazy" decoding="async"></button>`
-    )
+    .map((src, i) => {
+      const t = thumbOf(src) || src;
+      return `<button type="button" class="thumb${i === 0 ? ' is-active' : ''}" data-full="${escapeHtml(src)}" data-src="${escapeHtml(t)}" aria-label="照片 ${i + 1}"><img src="${escapeHtml(t)}" alt="${escapeHtml(w.brand)} ${escapeHtml(w.name)} 實拍 ${i + 1}" loading="lazy" decoding="async"></button>`;
+    })
     .join('\n          ');
 
   const similarHtml =
@@ -383,8 +398,9 @@ function renderWatchPage(w, similar) {
       ${similar
         .map((s) => {
           const img = (s.images && s.images[0]) || '';
+          const t = img ? thumbOf(img) || img : '';
           return `<a class="scard" href="/watches/${escapeHtml(s.slug)}/">
-        <div class="scard-media">${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(s.brand)} ${escapeHtml(s.name)}" loading="lazy">` : ''}</div>
+        <div class="scard-media">${t ? `<img src="${escapeHtml(t)}" alt="${escapeHtml(s.brand)} ${escapeHtml(s.name)}" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(img)}'">` : ''}</div>
         <div class="scard-body">
           <div class="scard-brand">${escapeHtml(s.brand)}</div>
           <div class="scard-name">${escapeHtml(s.name)}</div>
@@ -425,11 +441,11 @@ function renderWatchPage(w, similar) {
 <meta property="og:description" content="${escapeHtml(desc)}">
 <meta property="og:url" content="${escapeHtml(url)}">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="${escapeHtml(primary)}">
+<meta property="og:image" content="${escapeHtml(primaryFull)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(desc)}">
-<meta name="twitter:image" content="${escapeHtml(primary)}">
+<meta name="twitter:image" content="${escapeHtml(primaryFull)}">
 <script type="application/ld+json">
 ${JSON.stringify(jsonLd)}
 </script>
@@ -531,6 +547,16 @@ ${JSON.stringify(jsonLd)}
   .scard-price{font-family:var(--serif-en);color:var(--gold-bright);font-size:16px}
   .similar-more{margin-top:22px}
   .similar-more a{color:var(--gold);letter-spacing:.06em}
+  .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .contact-row a{font-size:12px;letter-spacing:.06em;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft)}
+  .contact-row a:hover{border-color:var(--gold);color:var(--gold-bright)}
+  .g-main{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(3,5,8,.95)}
+  .lightbox.open{display:flex}
+  .lb-img{max-width:92vw;max-height:88vh;object-fit:contain}
+  .lb-btn{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:rgba(7,11,16,.72);border:1px solid var(--line-strong);border-radius:50%;color:var(--ink);cursor:pointer}
+  .lb-close{top:20px;right:20px}.lb-prev{left:24px;top:50%;transform:translateY(-50%)}.lb-next{right:24px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ink-soft);background:rgba(7,11,16,.72);padding:6px 14px;border-radius:20px}
   footer.site{border-top:1px solid var(--line);padding:40px 0 28px;color:var(--muted);font-size:13px}
   .foot-brand .mark{font-family:var(--serif-en);font-size:22px;color:var(--ink);margin-bottom:8px}
   .foot-brand .mark em{color:var(--gold);font-style:normal}
@@ -573,8 +599,8 @@ ${JSON.stringify(jsonLd)}
   <section class="product">
     <div class="wrap product-grid">
       <div class="gallery">
-        <div class="g-main" id="gMain">
-          <img id="mainImg" src="${escapeHtml(primary)}" alt="${escapeHtml(w.brand)} ${escapeHtml(w.name)} 實拍">
+        <div class="g-main" id="gMain" title="點擊放大原圖">
+          <img id="mainImg" src="${escapeHtml(primary)}" data-full="${escapeHtml(primaryFull)}" alt="${escapeHtml(w.brand)} ${escapeHtml(w.name)} 實拍" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.onerror=null;this.src=this.dataset.full}">
           ${
             saleState === 'sold'
               ? '<div class="sold-mask"><span class="sold-stamp">已售出</span></div>'
@@ -611,11 +637,18 @@ ${JSON.stringify(jsonLd)}
           <a class="btn btn-gold" href="/#contact" id="inquireBtn"><i data-lucide="message-square"></i>${inquireLabel}</a>
           <a class="btn btn-ghost" href="/#collection"><i data-lucide="arrow-left"></i>返回精選</a>
         </div>
+        <div class="contact-row">
+          <a href="${escapeHtml(FB_PAGE)}" data-link="messenger" target="_blank" rel="noopener">Messenger</a>
+          <a href="${escapeHtml(FB_PAGE)}" data-link="fb-marketplace" target="_blank" rel="noopener">FB Marketplace</a>
+          <a href="${escapeHtml(IG_PAGE)}" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://line.me/R/ti/p/~barthchen" data-link="line" target="_blank" rel="noopener">LINE</a>
+          <a href="tel:0930869399" data-link="phone">電話</a>
+        </div>
         <div class="share">
           <span class="share-label">分享</span>
-          <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">FB</a>
-          <a class="share-btn" href="https://social-plugin.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}" target="_blank" rel="noopener">LINE</a>
-          <button class="share-btn" type="button" id="copyLink">複製連結</button>
+          <a class="share-btn" data-share="fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">FB</a>
+          <a class="share-btn" data-share="line" href="https://social-plugin.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}" target="_blank" rel="noopener">LINE</a>
+          <button class="share-btn" type="button" data-share="copy" id="copyLink">複製連結</button>
         </div>
       </div>
     </div>
@@ -623,6 +656,14 @@ ${JSON.stringify(jsonLd)}
 
   ${similarHtml}
 </main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="關閉">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一張">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -646,7 +687,25 @@ ${JSON.stringify(jsonLd)}
   const WATCH_ID = ${escapeJson(w.id)};
   const WATCH_BRAND = ${escapeJson(w.brand || '')};
   const WATCH_NAME = ${escapeJson(w.name || '')};
+  const WATCH_REF = ${escapeJson(String(w.ref || '').trim())};
+  const SALE_STATE = ${escapeJson(saleState)};
+  const PRICE_NUM = ${escapeJson(priceNum)};
+  const GALLERY = ${escapeJson(images)};
+  const ITEM_NAME = ${escapeJson([w.brand, w.name].filter(Boolean).join(' '))};
   const INQUIRE = ${escapeJson(`${w.brand || ''} ${w.name || ''}`.trim())};
+
+  window.__ga4ActiveItem = { item_id: WATCH_ID, item_name: ITEM_NAME };
+
+  if (window.__ga4 && window.__ga4.trackViewItem) {
+    window.__ga4.trackViewItem({
+      item_id: WATCH_ID,
+      item_name: ITEM_NAME,
+      item_brand: WATCH_BRAND,
+      item_variant: WATCH_REF || undefined,
+      price: PRICE_NUM,
+      sale_state: SALE_STATE
+    });
+  }
 
   try {
     const app = initializeApp(firebaseConfig);
@@ -660,27 +719,87 @@ ${JSON.stringify(jsonLd)}
     console.warn('analytics init failed', e);
   }
 
-  // 縮圖切換
+  // 縮圖列：切換主圖顯示（仍用輕量圖）；點主圖開 lightbox 用原圖
   document.querySelectorAll('.thumb').forEach((btn) => {
     btn.addEventListener('click', () => {
       const src = btn.getAttribute('data-src');
+      const full = btn.getAttribute('data-full');
       const main = document.getElementById('mainImg');
-      if (main && src) main.src = src;
+      if (main && src) { main.src = src; if (full) main.dataset.full = full; }
       document.querySelectorAll('.thumb').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
     });
   });
 
-  const copyBtn = document.getElementById('copyLink');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href); copyBtn.textContent = '已複製'; }
-      catch (_) { copyBtn.textContent = '請手動複製'; }
-      setTimeout(() => { copyBtn.textContent = '複製連結'; }, 1800);
-    });
+  // lightbox：永遠載入原圖
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCount = document.getElementById('lbCount');
+  let lbIdx = 0;
+  function lbShow() {
+    lbImg.src = GALLERY[lbIdx] || '';
+    lbCount.textContent = (lbIdx + 1) + ' / ' + GALLERY.length;
   }
+  function openLightbox(idx) {
+    if (!GALLERY.length) return;
+    lbIdx = idx || 0;
+    const multi = GALLERY.length > 1;
+    document.getElementById('lbPrev').style.display = multi ? 'grid' : 'none';
+    document.getElementById('lbNext').style.display = multi ? 'grid' : 'none';
+    lbCount.style.display = multi ? 'block' : 'none';
+    lbShow();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    if (window.__ga4 && window.__ga4.trackImageView) {
+      window.__ga4.trackImageView({ item_id: WATCH_ID, item_name: ITEM_NAME });
+    }
+  }
+  document.getElementById('gMain').addEventListener('click', () => {
+    const full = document.getElementById('mainImg').dataset.full;
+    const idx = Math.max(0, GALLERY.indexOf(full));
+    openLightbox(idx);
+  });
+  document.getElementById('lbClose').onclick = () => {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  };
+  document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx - 1 + GALLERY.length) % GALLERY.length; lbShow(); };
+  document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx + 1) % GALLERY.length; lbShow(); };
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) document.getElementById('lbClose').click(); });
 
-  // 帶回詢問錶款到首頁（sessionStorage）
+  // share
+  const shareMethod = { fb: 'facebook', line: 'line', copy: 'copy_link' };
+  document.querySelectorAll('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const kind = btn.getAttribute('data-share');
+      if (window.__ga4 && window.__ga4.trackShare) {
+        window.__ga4.trackShare({ method: shareMethod[kind] || kind, item_id: WATCH_ID });
+      }
+      if (kind === 'copy') {
+        try { await navigator.clipboard.writeText(location.href); btn.textContent = '已複製'; }
+        catch (_) { btn.textContent = '請手動複製'; }
+        setTimeout(() => { btn.textContent = '複製連結'; }, 1800);
+      }
+    });
+  });
+
+  // contact_click
+  const contactMethodMap = {
+    'fb-marketplace': 'fb_marketplace',
+    messenger: 'messenger',
+    line: 'line',
+    instagram: 'instagram',
+    phone: 'phone'
+  };
+  document.querySelectorAll('[data-link]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const method = contactMethodMap[a.getAttribute('data-link')];
+      if (method && window.__ga4 && window.__ga4.trackContactClick) {
+        window.__ga4.trackContactClick({ method, item_id: WATCH_ID, item_name: ITEM_NAME });
+      }
+    });
+  });
+
   const inq = document.getElementById('inquireBtn');
   if (inq) {
     inq.addEventListener('click', () => {
@@ -785,6 +904,18 @@ async function main() {
     return String(b._updateTime || '').localeCompare(String(a._updateTime || ''));
   });
 
+  // 輕量 WebP 縮圖（列表／推薦卡／靜態頁縮圖列）；lightbox / og:image 仍用原圖
+  const allImageUrls = published.flatMap((w) =>
+    Array.isArray(w.images) ? w.images.filter(Boolean) : []
+  );
+  // 也納入 Storage thumbs[]（若後台已上傳），仍以原圖 URL 為 map key
+  console.log(`[seo] Generating WebP thumbs for ${new Set(allImageUrls).size} unique images…`);
+  THUMB_MAP = await generateThumbMap(allImageUrls, THUMBS_DIR, {
+    width: 800,
+    quality: 82,
+    concurrency: 4,
+  });
+
   // 清掉舊靜態頁
   fs.mkdirSync(WATCHES_DIR, { recursive: true });
   for (const name of fs.readdirSync(WATCHES_DIR)) {
@@ -820,15 +951,17 @@ async function main() {
   for (const w of published) slugMap[w.id] = w.slug;
 
   const slugMapInner = `<script>window.__WATCH_SLUGS=${JSON.stringify(slugMap)};</script>`;
+  const thumbMapInner = `<script>window.__THUMB_MAP=${JSON.stringify(THUMB_MAP)};</script>`;
   const itemListInner = `<script type="application/ld+json">\n${JSON.stringify(renderItemListJsonLd(published))}\n</script>`;
   const linksInner = renderWatchLinksHtml(published);
 
   indexHtml = replaceBetween(indexHtml, MARKERS.slugMap[0], MARKERS.slugMap[1], slugMapInner);
+  indexHtml = replaceBetween(indexHtml, MARKERS.thumbMap[0], MARKERS.thumbMap[1], thumbMapInner);
   indexHtml = replaceBetween(indexHtml, MARKERS.itemList[0], MARKERS.itemList[1], itemListInner);
   indexHtml = replaceBetween(indexHtml, MARKERS.watchLinks[0], MARKERS.watchLinks[1], linksInner);
 
   fs.writeFileSync(indexPath, indexHtml, 'utf8');
-  console.log('[seo] Injected slug map / ItemList / watch links into index.html');
+  console.log('[seo] Injected slug map / thumb map / ItemList / watch links into index.html');
 
   // 摘要
   const emptyRef = published.filter((w) => !String(w.ref || '').trim()).length;

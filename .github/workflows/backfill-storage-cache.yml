@@ -1,0 +1,26 @@
+name: 🗄️ Backfill Storage Cache-Control
+
+# 可選手動任務：為既有 watches/ 物件補上 public, max-age=31536000
+# 與 CI 產生的 Hosting /thumbs/*.webp 互補；不上線前請先確認。
+on:
+  workflow_dispatch:
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install firebase-admin
+        run: npm install --no-save firebase-admin@13
+
+      - name: Backfill cacheControl metadata
+        run: node scripts/backfill-storage-cache.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

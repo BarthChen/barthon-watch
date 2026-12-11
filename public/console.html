@@ -598,7 +598,7 @@ class Component extends DCLogic {
   toastMsg(m){ this.setState({toast:m}); clearTimeout(this._t); this._t=setTimeout(()=>this.setState({toast:null}),1900); }
   // 可快速點選的預設標籤(可複選)
   PRESET_TAGS = ["全新","未使用","99新","98新","95新","限量","稀有","盒單齊全","保固中","可議價"];
-  blank(){ return {brand:"",name:"",cat:"運動",price:"NT$ 詢問",badge:"",badges:[],condition:"二手",pct:"99新",set:{box:true,card:true,manual:false,strap:false},warranty:"",origin:"",ref:"",year:"",movement:"",size:"",material:"",water:"",accessories:"",desc:"",images:[],status:"published",saleState:"sale",sold:false,soldAt:0}; }
+  blank(){ return {brand:"",name:"",cat:"運動",price:"NT$ 詢問",badge:"",badges:[],condition:"二手",pct:"99新",set:{box:true,card:true,manual:false,strap:false},warranty:"",origin:"",ref:"",year:"",movement:"",size:"",material:"",water:"",accessories:"",desc:"",images:[],thumbs:[],status:"published",saleState:"sale",sold:false,soldAt:0}; }
   // 銷售狀態:'sale'(在售) / 'reserved'(已收訂) / 'sold'(已售出)。舊資料只有 sold 布林,向後相容。
   saleStateOf(w){ return (w&&w.saleState) || (w&&w.sold?"sold":"sale"); }
   // 排序:在售在前(維持原順序),已收訂次之,已售出最後;非在售者依狀態變更時間先後往後排。
@@ -628,7 +628,24 @@ class Component extends DCLogic {
     const files=[...e.target.files]; e.target.value="";
     await this._uploadFiles(files);
   };
+  // 瀏覽器端產 WebP 縮圖（~800px、quality≈0.84），失敗則回傳 null。
+  async _makeWebpThumb(file, maxW=800, quality=0.84){
+    try {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, maxW / Math.max(bmp.width, 1));
+      const w = Math.max(1, Math.round(bmp.width * scale));
+      const h = Math.max(1, Math.round(bmp.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(bmp, 0, 0, w, h);
+      bmp.close && bmp.close();
+      const blob = await new Promise((resolve)=> canvas.toBlob(resolve, 'image/webp', quality));
+      return blob || null;
+    } catch(err){ console.warn('webp thumb failed', err); return null; }
+  }
   // 共用上傳：給「選檔」與「拖曳」兩個入口用。只接受圖片檔。
+  // 原圖 + WebP 縮圖皆設 cacheControl: public, max-age=31536000（檔名含時間戳，可安心長快取）。
   async _uploadFiles(files){
     files = [...files].filter(f=>f && f.type && f.type.startsWith('image/'));
     if(!files.length) return;
@@ -636,19 +653,58 @@ class Component extends DCLogic {
     this.toastMsg(`上傳中…（${files.length} 張）`);
     try {
       const { ref, uploadBytes, getDownloadURL } = window.__storageFs;
-      const urls = await Promise.all(files.map(async f=>{
-        const path = `watches/${Date.now()}_${Math.random().toString(36).slice(2)}_${f.name.replace(/[^\w.-]/g,'_')}`;
+      const CACHE = { cacheControl: 'public, max-age=31536000' };
+      const pairs = await Promise.all(files.map(async f=>{
+        const stamp = Date.now() + '_' + Math.random().toString(36).slice(2);
+        const safe = f.name.replace(/[^\w.-]/g,'_');
+        const path = `watches/${stamp}_${safe}`;
         const r = ref(window.__storage, path);
-        await uploadBytes(r, f);
-        return getDownloadURL(r);
+        await uploadBytes(r, f, { ...CACHE, contentType: f.type || 'image/jpeg' });
+        const fullUrl = await getDownloadURL(r);
+        let thumbUrl = '';
+        const thumbBlob = await this._makeWebpThumb(f);
+        if(thumbBlob){
+          const tPath = `watches/thumbs/${stamp}.webp`;
+          const tr = ref(window.__storage, tPath);
+          await uploadBytes(tr, thumbBlob, { ...CACHE, contentType: 'image/webp' });
+          thumbUrl = await getDownloadURL(tr);
+        }
+        return { fullUrl, thumbUrl };
       }));
-      this._newUploads.push(...urls); // 記下來:取消編輯時要清掉
-      this.setState(s=>({editing:{...s.editing,images:[...(s.editing.images||[]),...urls]}}));
+      const urls = pairs.map(p=>p.fullUrl);
+      const thumbs = pairs.map(p=>p.thumbUrl);
+      this._newUploads.push(...urls, ...thumbs.filter(Boolean)); // 記下來:取消編輯時要清掉
+      this.setState(s=>{
+        const ed = s.editing || {};
+        const nextThumbs = [...(ed.thumbs||[])];
+        // 對齊 images 長度：舊資料可能沒有 thumbs
+        while(nextThumbs.length < (ed.images||[]).length) nextThumbs.push('');
+        return { editing:{ ...ed, images:[...(ed.images||[]),...urls], thumbs:[...nextThumbs, ...thumbs] } };
+      });
       this.toastMsg(`已加入 ${urls.length} 張`);
     } catch(err){ console.error('upload failed',err); this.toastMsg("上傳失敗"); }
   }
-  removeImage = (e)=>{ const i=+e.currentTarget.dataset.idx; this.setState(s=>({editing:{...s.editing,images:s.editing.images.filter((_,k)=>k!==i)}})); };
-  setCover = (e)=>{ const i=+e.currentTarget.dataset.idx; this.setState(s=>{ const a=[...s.editing.images]; const [m]=a.splice(i,1); a.unshift(m); return {editing:{...s.editing,images:a}}; }); };
+  removeImage = (e)=>{
+    const i=+e.currentTarget.dataset.idx;
+    this.setState(s=>{
+      const ed=s.editing||{};
+      const images=(ed.images||[]).filter((_,k)=>k!==i);
+      const thumbs=(ed.thumbs||[]).filter((_,k)=>k!==i);
+      return {editing:{...ed,images,thumbs}};
+    });
+  };
+  setCover = (e)=>{
+    const i=+e.currentTarget.dataset.idx;
+    this.setState(s=>{
+      const ed=s.editing||{};
+      const a=[...(ed.images||[])];
+      const t=[...(ed.thumbs||[])];
+      while(t.length < a.length) t.push('');
+      const [m]=a.splice(i,1); a.unshift(m);
+      const [tm]=t.splice(i,1); t.unshift(tm||'');
+      return {editing:{...ed,images:a,thumbs:t}};
+    });
+  };
 
   save = async ()=>{
     const ed=this.state.editing;
@@ -660,8 +716,10 @@ class Component extends DCLogic {
     try {
       const { doc, setDoc } = window.__fs;
       await setDoc(doc(window.__db,'watches',id), data);
-      const keep = new Set(data.images||[]);
-      const orphans = [...new Set([...(prev&&prev.images||[]), ...this._newUploads].filter(u=>!keep.has(u)))];
+      // 同步清掉被移除的原圖與縮圖（含本次上傳又刪掉的）
+      const keep = new Set([...(data.images||[]), ...(data.thumbs||[]).filter(Boolean)]);
+      const prevUrls = [...(prev&&prev.images||[]), ...(prev&&prev.thumbs||[])];
+      const orphans = [...new Set([...prevUrls, ...this._newUploads].filter(u=>u && !keep.has(u)))];
       this._newUploads = [];
       if(orphans.length) this.deleteImages(orphans); // 清孤兒檔,失敗不阻斷
       this.setState(s=>({
@@ -679,7 +737,7 @@ class Component extends DCLogic {
       const { doc, deleteDoc } = window.__fs;
       await deleteDoc(doc(window.__db,'watches',id));
       // 一併刪除 Storage 內的圖片,避免孤兒檔案累積
-      await this.deleteImages(w && w.images);
+      await this.deleteImages([...(w && w.images || []), ...(w && w.thumbs || [])]);
       this.setState(s=>({watches:s.watches.filter(w=>w.id!==id)}));
       this.toastMsg("已刪除");
     } catch(e){ console.error('removeWatch failed',e); this.toastMsg("刪除失敗"); }
@@ -760,7 +818,7 @@ class Component extends DCLogic {
       const { ref, uploadBytes, getDownloadURL } = window.__storageFs;
       const path = `site/${prefix}_${Date.now()}_${file.name.replace(/[^\w.-]/g,'_')}`;
       const r = ref(window.__storage, path);
-      await uploadBytes(r, file);
+      await uploadBytes(r, file, { cacheControl: 'public, max-age=31536000', contentType: file.type || 'image/jpeg' });
       const url = await getDownloadURL(r);
       const oldImg = this.state.copy[field];
       const newCopy = {...this.state.copy, [field]: url};

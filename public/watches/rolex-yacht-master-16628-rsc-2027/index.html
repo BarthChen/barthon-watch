@@ -121,6 +121,16 @@
   .scard-price{font-family:var(--serif-en);color:var(--gold-bright);font-size:16px}
   .similar-more{margin-top:22px}
   .similar-more a{color:var(--gold);letter-spacing:.06em}
+  .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .contact-row a{font-size:12px;letter-spacing:.06em;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft)}
+  .contact-row a:hover{border-color:var(--gold);color:var(--gold-bright)}
+  .g-main{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(3,5,8,.95)}
+  .lightbox.open{display:flex}
+  .lb-img{max-width:92vw;max-height:88vh;object-fit:contain}
+  .lb-btn{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:rgba(7,11,16,.72);border:1px solid var(--line-strong);border-radius:50%;color:var(--ink);cursor:pointer}
+  .lb-close{top:20px;right:20px}.lb-prev{left:24px;top:50%;transform:translateY(-50%)}.lb-next{right:24px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ink-soft);background:rgba(7,11,16,.72);padding:6px 14px;border-radius:20px}
   footer.site{border-top:1px solid var(--line);padding:40px 0 28px;color:var(--muted);font-size:13px}
   .foot-brand .mark{font-family:var(--serif-en);font-size:22px;color:var(--ink);margin-bottom:8px}
   .foot-brand .mark em{color:var(--gold);font-style:normal}
@@ -163,20 +173,20 @@
   <section class="product">
     <div class="wrap product-grid">
       <div class="gallery">
-        <div class="g-main" id="gMain">
-          <img id="mainImg" src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835485_fnxpncr5di_01.jpg?alt=media&amp;token=e0ae9697-cae7-40a3-8eb0-a51f7400715c" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍">
+        <div class="g-main" id="gMain" title="點擊放大原圖">
+          <img id="mainImg" src="/thumbs/08b9d0659d4f0b3e1ba0.webp" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835485_fnxpncr5di_01.jpg?alt=media&amp;token=e0ae9697-cae7-40a3-8eb0-a51f7400715c" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.onerror=null;this.src=this.dataset.full}">
           
         </div>
-        <div class="g-thumbs"><button type="button" class="thumb is-active" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835485_fnxpncr5di_01.jpg?alt=media&amp;token=e0ae9697-cae7-40a3-8eb0-a51f7400715c" aria-label="照片 1"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835485_fnxpncr5di_01.jpg?alt=media&amp;token=e0ae9697-cae7-40a3-8eb0-a51f7400715c" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 1" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836039_iylv20k6dve_04.jpg?alt=media&amp;token=9a28ec57-dba3-4c29-99ab-4017097540fa" aria-label="照片 2"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836039_iylv20k6dve_04.jpg?alt=media&amp;token=9a28ec57-dba3-4c29-99ab-4017097540fa" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 2" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835861_wcknt256zqm_03.jpg?alt=media&amp;token=281a4e91-9d1f-44f1-b535-bcc941deb8e3" aria-label="照片 3"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835861_wcknt256zqm_03.jpg?alt=media&amp;token=281a4e91-9d1f-44f1-b535-bcc941deb8e3" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 3" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836220_vxzqxuwjjf_05.jpg?alt=media&amp;token=8846eebf-9b59-4e50-bb7d-08ddb9ee63c4" aria-label="照片 4"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836220_vxzqxuwjjf_05.jpg?alt=media&amp;token=8846eebf-9b59-4e50-bb7d-08ddb9ee63c4" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 4" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836408_bhjplk4cn5t_06.jpg?alt=media&amp;token=a8efeaf0-ea08-4492-9c8f-20ed9a6c74c7" aria-label="照片 5"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836408_bhjplk4cn5t_06.jpg?alt=media&amp;token=a8efeaf0-ea08-4492-9c8f-20ed9a6c74c7" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 5" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836590_o5hy4cig65s_07.jpg?alt=media&amp;token=2b469927-bc07-4711-a9a5-abe88f79ce56" aria-label="照片 6"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836590_o5hy4cig65s_07.jpg?alt=media&amp;token=2b469927-bc07-4711-a9a5-abe88f79ce56" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836765_6zqenudd96_08.jpg?alt=media&amp;token=493c68dd-46e9-446c-85a1-739c9f026922" aria-label="照片 7"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836765_6zqenudd96_08.jpg?alt=media&amp;token=493c68dd-46e9-446c-85a1-739c9f026922" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 7" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739837121_akz7skn0ild_10.jpg?alt=media&amp;token=f6b966c1-2a44-4b92-85cb-1a02e56a64ce" aria-label="照片 8"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739837121_akz7skn0ild_10.jpg?alt=media&amp;token=f6b966c1-2a44-4b92-85cb-1a02e56a64ce" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 8" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836946_a5l6kbtlr99_09.jpg?alt=media&amp;token=3e8b0ea1-30d5-4cd1-ba52-5cd2be8bf0d1" aria-label="照片 9"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836946_a5l6kbtlr99_09.jpg?alt=media&amp;token=3e8b0ea1-30d5-4cd1-ba52-5cd2be8bf0d1" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 9" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835679_bipaheuj7rl_02.jpg?alt=media&amp;token=fc221ea3-35f4-4884-ad47-788fcf849551" aria-label="照片 10"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835679_bipaheuj7rl_02.jpg?alt=media&amp;token=fc221ea3-35f4-4884-ad47-788fcf849551" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 10" loading="lazy" decoding="async"></button></div>
+        <div class="g-thumbs"><button type="button" class="thumb is-active" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835485_fnxpncr5di_01.jpg?alt=media&amp;token=e0ae9697-cae7-40a3-8eb0-a51f7400715c" data-src="/thumbs/08b9d0659d4f0b3e1ba0.webp" aria-label="照片 1"><img src="/thumbs/08b9d0659d4f0b3e1ba0.webp" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 1" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836039_iylv20k6dve_04.jpg?alt=media&amp;token=9a28ec57-dba3-4c29-99ab-4017097540fa" data-src="/thumbs/8f6b4a66edb378e2f001.webp" aria-label="照片 2"><img src="/thumbs/8f6b4a66edb378e2f001.webp" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 2" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835861_wcknt256zqm_03.jpg?alt=media&amp;token=281a4e91-9d1f-44f1-b535-bcc941deb8e3" data-src="/thumbs/c6901a052c3287926f35.webp" aria-label="照片 3"><img src="/thumbs/c6901a052c3287926f35.webp" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 3" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836220_vxzqxuwjjf_05.jpg?alt=media&amp;token=8846eebf-9b59-4e50-bb7d-08ddb9ee63c4" data-src="/thumbs/0d8f880cc30b5fabfebe.webp" aria-label="照片 4"><img src="/thumbs/0d8f880cc30b5fabfebe.webp" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 4" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836408_bhjplk4cn5t_06.jpg?alt=media&amp;token=a8efeaf0-ea08-4492-9c8f-20ed9a6c74c7" data-src="/thumbs/9a804016ceceeb67da93.webp" aria-label="照片 5"><img src="/thumbs/9a804016ceceeb67da93.webp" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836590_o5hy4cig65s_07.jpg?alt=media&amp;token=2b469927-bc07-4711-a9a5-abe88f79ce56" data-src="/thumbs/c180a56f5da14ae72f5d.webp" aria-label="照片 6"><img src="/thumbs/c180a56f5da14ae72f5d.webp" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 6" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836765_6zqenudd96_08.jpg?alt=media&amp;token=493c68dd-46e9-446c-85a1-739c9f026922" data-src="/thumbs/c6070899fe8dbbd0b766.webp" aria-label="照片 7"><img src="/thumbs/c6070899fe8dbbd0b766.webp" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 7" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739837121_akz7skn0ild_10.jpg?alt=media&amp;token=f6b966c1-2a44-4b92-85cb-1a02e56a64ce" data-src="/thumbs/c2b15e034a3d88158157.webp" aria-label="照片 8"><img src="/thumbs/c2b15e034a3d88158157.webp" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 8" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836946_a5l6kbtlr99_09.jpg?alt=media&amp;token=3e8b0ea1-30d5-4cd1-ba52-5cd2be8bf0d1" data-src="/thumbs/70d4322c2ddf420717dc.webp" aria-label="照片 9"><img src="/thumbs/70d4322c2ddf420717dc.webp" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 9" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835679_bipaheuj7rl_02.jpg?alt=media&amp;token=fc221ea3-35f4-4884-ad47-788fcf849551" data-src="/thumbs/10ffd616c9d98eaa21fe.webp" aria-label="照片 10"><img src="/thumbs/10ffd616c9d98eaa21fe.webp" alt="ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027 實拍 10" loading="lazy" decoding="async"></button></div>
       </div>
       <div class="info">
         <div class="brand-line">ROLEX 勞力士</div>
@@ -235,11 +245,18 @@
           <a class="btn btn-gold" href="/#contact" id="inquireBtn"><i data-lucide="message-square"></i>私訊詢問此錶</a>
           <a class="btn btn-ghost" href="/#collection"><i data-lucide="arrow-left"></i>返回精選</a>
         </div>
+        <div class="contact-row">
+          <a href="https://www.facebook.com/profile.php?id=61590091392593" data-link="messenger" target="_blank" rel="noopener">Messenger</a>
+          <a href="https://www.facebook.com/profile.php?id=61590091392593" data-link="fb-marketplace" target="_blank" rel="noopener">FB Marketplace</a>
+          <a href="https://www.instagram.com/barthonwatch" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://line.me/R/ti/p/~barthchen" data-link="line" target="_blank" rel="noopener">LINE</a>
+          <a href="tel:0930869399" data-link="phone">電話</a>
+        </div>
         <div class="share">
           <span class="share-label">分享</span>
-          <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Frolex-yacht-master-16628-rsc-2027%2F" target="_blank" rel="noopener">FB</a>
-          <a class="share-btn" href="https://social-plugin.line.me/lineit/share?url=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Frolex-yacht-master-16628-rsc-2027%2F&text=ROLEX%20%E5%8B%9E%E5%8A%9B%E5%A3%AB%20Yacht-Master%2016628%20%E9%BB%91%E8%B2%9D%E6%AF%8D%E5%85%A8%E9%87%91%E9%81%8A%E8%89%87%E3%83%BBRSC%E4%BF%9D%E9%A4%8A%E4%BF%9D%E5%9B%BA%E8%87%B32027%20%E4%BA%8C%E6%89%8B%EF%BD%9CBarthON%20%E9%90%98%E9%8C%B6%20%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8%E5%AF%A6%E6%8B%8D" target="_blank" rel="noopener">LINE</a>
-          <button class="share-btn" type="button" id="copyLink">複製連結</button>
+          <a class="share-btn" data-share="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Frolex-yacht-master-16628-rsc-2027%2F" target="_blank" rel="noopener">FB</a>
+          <a class="share-btn" data-share="line" href="https://social-plugin.line.me/lineit/share?url=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Frolex-yacht-master-16628-rsc-2027%2F&text=ROLEX%20%E5%8B%9E%E5%8A%9B%E5%A3%AB%20Yacht-Master%2016628%20%E9%BB%91%E8%B2%9D%E6%AF%8D%E5%85%A8%E9%87%91%E9%81%8A%E8%89%87%E3%83%BBRSC%E4%BF%9D%E9%A4%8A%E4%BF%9D%E5%9B%BA%E8%87%B32027%20%E4%BA%8C%E6%89%8B%EF%BD%9CBarthON%20%E9%90%98%E9%8C%B6%20%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8%E5%AF%A6%E6%8B%8D" target="_blank" rel="noopener">LINE</a>
+          <button class="share-btn" type="button" data-share="copy" id="copyLink">複製連結</button>
         </div>
       </div>
     </div>
@@ -247,6 +264,14 @@
 
   
 </main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="關閉">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一張">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -270,7 +295,25 @@
   const WATCH_ID = "w1790739869064";
   const WATCH_BRAND = "ROLEX 勞力士";
   const WATCH_NAME = "Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027";
+  const WATCH_REF = "16628";
+  const SALE_STATE = "sale";
+  const PRICE_NUM = 988000;
+  const GALLERY = ["https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835485_fnxpncr5di_01.jpg?alt=media&token=e0ae9697-cae7-40a3-8eb0-a51f7400715c","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836039_iylv20k6dve_04.jpg?alt=media&token=9a28ec57-dba3-4c29-99ab-4017097540fa","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835861_wcknt256zqm_03.jpg?alt=media&token=281a4e91-9d1f-44f1-b535-bcc941deb8e3","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836220_vxzqxuwjjf_05.jpg?alt=media&token=8846eebf-9b59-4e50-bb7d-08ddb9ee63c4","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836408_bhjplk4cn5t_06.jpg?alt=media&token=a8efeaf0-ea08-4492-9c8f-20ed9a6c74c7","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836590_o5hy4cig65s_07.jpg?alt=media&token=2b469927-bc07-4711-a9a5-abe88f79ce56","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836765_6zqenudd96_08.jpg?alt=media&token=493c68dd-46e9-446c-85a1-739c9f026922","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739837121_akz7skn0ild_10.jpg?alt=media&token=f6b966c1-2a44-4b92-85cb-1a02e56a64ce","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739836946_a5l6kbtlr99_09.jpg?alt=media&token=3e8b0ea1-30d5-4cd1-ba52-5cd2be8bf0d1","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790739835679_bipaheuj7rl_02.jpg?alt=media&token=fc221ea3-35f4-4884-ad47-788fcf849551"];
+  const ITEM_NAME = "ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027";
   const INQUIRE = "ROLEX 勞力士 Yacht-Master 16628 黑貝母全金遊艇・RSC保養保固至2027";
+
+  window.__ga4ActiveItem = { item_id: WATCH_ID, item_name: ITEM_NAME };
+
+  if (window.__ga4 && window.__ga4.trackViewItem) {
+    window.__ga4.trackViewItem({
+      item_id: WATCH_ID,
+      item_name: ITEM_NAME,
+      item_brand: WATCH_BRAND,
+      item_variant: WATCH_REF || undefined,
+      price: PRICE_NUM,
+      sale_state: SALE_STATE
+    });
+  }
 
   try {
     const app = initializeApp(firebaseConfig);
@@ -284,27 +327,87 @@
     console.warn('analytics init failed', e);
   }
 
-  // 縮圖切換
+  // 縮圖列：切換主圖顯示（仍用輕量圖）；點主圖開 lightbox 用原圖
   document.querySelectorAll('.thumb').forEach((btn) => {
     btn.addEventListener('click', () => {
       const src = btn.getAttribute('data-src');
+      const full = btn.getAttribute('data-full');
       const main = document.getElementById('mainImg');
-      if (main && src) main.src = src;
+      if (main && src) { main.src = src; if (full) main.dataset.full = full; }
       document.querySelectorAll('.thumb').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
     });
   });
 
-  const copyBtn = document.getElementById('copyLink');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href); copyBtn.textContent = '已複製'; }
-      catch (_) { copyBtn.textContent = '請手動複製'; }
-      setTimeout(() => { copyBtn.textContent = '複製連結'; }, 1800);
-    });
+  // lightbox：永遠載入原圖
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCount = document.getElementById('lbCount');
+  let lbIdx = 0;
+  function lbShow() {
+    lbImg.src = GALLERY[lbIdx] || '';
+    lbCount.textContent = (lbIdx + 1) + ' / ' + GALLERY.length;
   }
+  function openLightbox(idx) {
+    if (!GALLERY.length) return;
+    lbIdx = idx || 0;
+    const multi = GALLERY.length > 1;
+    document.getElementById('lbPrev').style.display = multi ? 'grid' : 'none';
+    document.getElementById('lbNext').style.display = multi ? 'grid' : 'none';
+    lbCount.style.display = multi ? 'block' : 'none';
+    lbShow();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    if (window.__ga4 && window.__ga4.trackImageView) {
+      window.__ga4.trackImageView({ item_id: WATCH_ID, item_name: ITEM_NAME });
+    }
+  }
+  document.getElementById('gMain').addEventListener('click', () => {
+    const full = document.getElementById('mainImg').dataset.full;
+    const idx = Math.max(0, GALLERY.indexOf(full));
+    openLightbox(idx);
+  });
+  document.getElementById('lbClose').onclick = () => {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  };
+  document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx - 1 + GALLERY.length) % GALLERY.length; lbShow(); };
+  document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx + 1) % GALLERY.length; lbShow(); };
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) document.getElementById('lbClose').click(); });
 
-  // 帶回詢問錶款到首頁（sessionStorage）
+  // share
+  const shareMethod = { fb: 'facebook', line: 'line', copy: 'copy_link' };
+  document.querySelectorAll('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const kind = btn.getAttribute('data-share');
+      if (window.__ga4 && window.__ga4.trackShare) {
+        window.__ga4.trackShare({ method: shareMethod[kind] || kind, item_id: WATCH_ID });
+      }
+      if (kind === 'copy') {
+        try { await navigator.clipboard.writeText(location.href); btn.textContent = '已複製'; }
+        catch (_) { btn.textContent = '請手動複製'; }
+        setTimeout(() => { btn.textContent = '複製連結'; }, 1800);
+      }
+    });
+  });
+
+  // contact_click
+  const contactMethodMap = {
+    'fb-marketplace': 'fb_marketplace',
+    messenger: 'messenger',
+    line: 'line',
+    instagram: 'instagram',
+    phone: 'phone'
+  };
+  document.querySelectorAll('[data-link]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const method = contactMethodMap[a.getAttribute('data-link')];
+      if (method && window.__ga4 && window.__ga4.trackContactClick) {
+        window.__ga4.trackContactClick({ method, item_id: WATCH_ID, item_name: ITEM_NAME });
+      }
+    });
+  });
+
   const inq = document.getElementById('inquireBtn');
   if (inq) {
     inq.addEventListener('click', () => {

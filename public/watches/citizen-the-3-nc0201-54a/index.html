@@ -121,6 +121,16 @@
   .scard-price{font-family:var(--serif-en);color:var(--gold-bright);font-size:16px}
   .similar-more{margin-top:22px}
   .similar-more a{color:var(--gold);letter-spacing:.06em}
+  .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .contact-row a{font-size:12px;letter-spacing:.06em;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft)}
+  .contact-row a:hover{border-color:var(--gold);color:var(--gold-bright)}
+  .g-main{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(3,5,8,.95)}
+  .lightbox.open{display:flex}
+  .lb-img{max-width:92vw;max-height:88vh;object-fit:contain}
+  .lb-btn{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:rgba(7,11,16,.72);border:1px solid var(--line-strong);border-radius:50%;color:var(--ink);cursor:pointer}
+  .lb-close{top:20px;right:20px}.lb-prev{left:24px;top:50%;transform:translateY(-50%)}.lb-next{right:24px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ink-soft);background:rgba(7,11,16,.72);padding:6px 14px;border-radius:20px}
   footer.site{border-top:1px solid var(--line);padding:40px 0 28px;color:var(--muted);font-size:13px}
   .foot-brand .mark{font-family:var(--serif-en);font-size:22px;color:var(--ink);margin-bottom:8px}
   .foot-brand .mark em{color:var(--gold);font-style:normal}
@@ -163,20 +173,20 @@
   <section class="product">
     <div class="wrap product-grid">
       <div class="gallery">
-        <div class="g-main" id="gMain">
-          <img id="mainImg" src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_5tteee94sca____20260531145736_19_437.jpg?alt=media&amp;token=8bb822b1-da0a-4d1c-913b-560942b2807e" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍">
+        <div class="g-main" id="gMain" title="點擊放大原圖">
+          <img id="mainImg" src="/thumbs/14e837b7dc26f8dbae32.webp" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_5tteee94sca____20260531145736_19_437.jpg?alt=media&amp;token=8bb822b1-da0a-4d1c-913b-560942b2807e" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.onerror=null;this.src=this.dataset.full}">
           <div class="sold-mask"><span class="sold-stamp">已售出</span></div>
         </div>
-        <div class="g-thumbs"><button type="button" class="thumb is-active" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_5tteee94sca____20260531145736_19_437.jpg?alt=media&amp;token=8bb822b1-da0a-4d1c-913b-560942b2807e" aria-label="照片 1"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_5tteee94sca____20260531145736_19_437.jpg?alt=media&amp;token=8bb822b1-da0a-4d1c-913b-560942b2807e" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 1" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_plv5vjf8wa____20260531145739_21_437.jpg?alt=media&amp;token=886064fd-de34-4ae8-8246-f965e8735d06" aria-label="照片 2"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_plv5vjf8wa____20260531145739_21_437.jpg?alt=media&amp;token=886064fd-de34-4ae8-8246-f965e8735d06" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 2" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_7rkvru3y67b____20260531145749_26_437.jpg?alt=media&amp;token=eaae918f-61d2-49e9-8728-86a4842dc130" aria-label="照片 3"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_7rkvru3y67b____20260531145749_26_437.jpg?alt=media&amp;token=eaae918f-61d2-49e9-8728-86a4842dc130" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 3" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_b5sja56fvda____20260531145800_32_437.jpg?alt=media&amp;token=cea98fb5-6249-427f-89e7-cdb83b89d745" aria-label="照片 4"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_b5sja56fvda____20260531145800_32_437.jpg?alt=media&amp;token=cea98fb5-6249-427f-89e7-cdb83b89d745" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 4" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_20vqj3ifsrvh____20260531145811_39_437.jpg?alt=media&amp;token=996747f5-8fba-459c-b0af-ca1fc6535f2e" aria-label="照片 5"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_20vqj3ifsrvh____20260531145811_39_437.jpg?alt=media&amp;token=996747f5-8fba-459c-b0af-ca1fc6535f2e" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 5" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_5dewu0xg9cc____20260531145813_40_437.jpg?alt=media&amp;token=4d3ae5c3-0133-4fa0-b5b5-c7ba01ed86bd" aria-label="照片 6"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_5dewu0xg9cc____20260531145813_40_437.jpg?alt=media&amp;token=4d3ae5c3-0133-4fa0-b5b5-c7ba01ed86bd" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 6" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_shaxljg33co____20260531145814_41_437.jpg?alt=media&amp;token=ab6707b8-72da-4364-8622-5cfeb09b19b2" aria-label="照片 7"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_shaxljg33co____20260531145814_41_437.jpg?alt=media&amp;token=ab6707b8-72da-4364-8622-5cfeb09b19b2" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 7" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_ck0clbx5ec____20260531145816_42_437.jpg?alt=media&amp;token=0eb216c1-066c-40f2-80c9-4c974a51fadf" aria-label="照片 8"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_ck0clbx5ec____20260531145816_42_437.jpg?alt=media&amp;token=0eb216c1-066c-40f2-80c9-4c974a51fadf" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 8" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247579_z037g5as3uj____20260531145818_43_437.jpg?alt=media&amp;token=809d6117-3622-44d3-ac2e-e656594dcf3c" aria-label="照片 9"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247579_z037g5as3uj____20260531145818_43_437.jpg?alt=media&amp;token=809d6117-3622-44d3-ac2e-e656594dcf3c" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 9" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247579_ve82gapykd____20260531145822_45_437.jpg?alt=media&amp;token=58b7a6a0-afb8-4d72-ac35-7dd18ffe5134" aria-label="照片 10"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247579_ve82gapykd____20260531145822_45_437.jpg?alt=media&amp;token=58b7a6a0-afb8-4d72-ac35-7dd18ffe5134" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 10" loading="lazy" decoding="async"></button></div>
+        <div class="g-thumbs"><button type="button" class="thumb is-active" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_5tteee94sca____20260531145736_19_437.jpg?alt=media&amp;token=8bb822b1-da0a-4d1c-913b-560942b2807e" data-src="/thumbs/14e837b7dc26f8dbae32.webp" aria-label="照片 1"><img src="/thumbs/14e837b7dc26f8dbae32.webp" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 1" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_plv5vjf8wa____20260531145739_21_437.jpg?alt=media&amp;token=886064fd-de34-4ae8-8246-f965e8735d06" data-src="/thumbs/c4bfa22c03750456609d.webp" aria-label="照片 2"><img src="/thumbs/c4bfa22c03750456609d.webp" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 2" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_7rkvru3y67b____20260531145749_26_437.jpg?alt=media&amp;token=eaae918f-61d2-49e9-8728-86a4842dc130" data-src="/thumbs/575faac80d50a45f5024.webp" aria-label="照片 3"><img src="/thumbs/575faac80d50a45f5024.webp" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 3" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_b5sja56fvda____20260531145800_32_437.jpg?alt=media&amp;token=cea98fb5-6249-427f-89e7-cdb83b89d745" data-src="/thumbs/594c38fe3540691934f3.webp" aria-label="照片 4"><img src="/thumbs/594c38fe3540691934f3.webp" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 4" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_20vqj3ifsrvh____20260531145811_39_437.jpg?alt=media&amp;token=996747f5-8fba-459c-b0af-ca1fc6535f2e" data-src="/thumbs/efdc3eabf24d406f1625.webp" aria-label="照片 5"><img src="/thumbs/efdc3eabf24d406f1625.webp" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_5dewu0xg9cc____20260531145813_40_437.jpg?alt=media&amp;token=4d3ae5c3-0133-4fa0-b5b5-c7ba01ed86bd" data-src="/thumbs/fbee2755299c5c484de6.webp" aria-label="照片 6"><img src="/thumbs/fbee2755299c5c484de6.webp" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 6" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_shaxljg33co____20260531145814_41_437.jpg?alt=media&amp;token=ab6707b8-72da-4364-8622-5cfeb09b19b2" data-src="/thumbs/9772ad5e93b18ef5b0f0.webp" aria-label="照片 7"><img src="/thumbs/9772ad5e93b18ef5b0f0.webp" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 7" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_ck0clbx5ec____20260531145816_42_437.jpg?alt=media&amp;token=0eb216c1-066c-40f2-80c9-4c974a51fadf" data-src="/thumbs/144a84011a6bbccd82df.webp" aria-label="照片 8"><img src="/thumbs/144a84011a6bbccd82df.webp" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 8" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247579_z037g5as3uj____20260531145818_43_437.jpg?alt=media&amp;token=809d6117-3622-44d3-ac2e-e656594dcf3c" data-src="/thumbs/9147f8bddbe665f2ab8b.webp" aria-label="照片 9"><img src="/thumbs/9147f8bddbe665f2ab8b.webp" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 9" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247579_ve82gapykd____20260531145822_45_437.jpg?alt=media&amp;token=58b7a6a0-afb8-4d72-ac35-7dd18ffe5134" data-src="/thumbs/270444551243109be49e.webp" aria-label="照片 10"><img src="/thumbs/270444551243109be49e.webp" alt="Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻 實拍 10" loading="lazy" decoding="async"></button></div>
       </div>
       <div class="info">
         <div class="brand-line">Citizen 西鐵城</div>
@@ -212,11 +222,18 @@
           <a class="btn btn-gold" href="/#contact" id="inquireBtn"><i data-lucide="message-square"></i>私訊預約同款／調貨</a>
           <a class="btn btn-ghost" href="/#collection"><i data-lucide="arrow-left"></i>返回精選</a>
         </div>
+        <div class="contact-row">
+          <a href="https://www.facebook.com/profile.php?id=61590091392593" data-link="messenger" target="_blank" rel="noopener">Messenger</a>
+          <a href="https://www.facebook.com/profile.php?id=61590091392593" data-link="fb-marketplace" target="_blank" rel="noopener">FB Marketplace</a>
+          <a href="https://www.instagram.com/barthonwatch" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://line.me/R/ti/p/~barthchen" data-link="line" target="_blank" rel="noopener">LINE</a>
+          <a href="tel:0930869399" data-link="phone">電話</a>
+        </div>
         <div class="share">
           <span class="share-label">分享</span>
-          <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fcitizen-the-3-nc0201-54a%2F" target="_blank" rel="noopener">FB</a>
-          <a class="share-btn" href="https://social-plugin.line.me/lineit/share?url=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fcitizen-the-3-nc0201-54a%2F&text=Citizen%20%E8%A5%BF%E9%90%B5%E5%9F%8E%20%E9%A0%82%E7%B4%9A%E8%87%AA%E5%8B%95%E6%A9%9F%E8%8A%AF%20THE%20CITIZEN%20%E9%87%91%E9%B7%B9%20%E5%8F%B0%E7%81%A3%E9%99%90%E9%87%8F3%E9%9A%BB%20NC0201-54A%20%E4%BA%8C%E6%89%8B%EF%BD%9CBarthON%20%E9%90%98%E9%8C%B6%20%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8%E5%AF%A6%E6%8B%8D" target="_blank" rel="noopener">LINE</a>
-          <button class="share-btn" type="button" id="copyLink">複製連結</button>
+          <a class="share-btn" data-share="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fcitizen-the-3-nc0201-54a%2F" target="_blank" rel="noopener">FB</a>
+          <a class="share-btn" data-share="line" href="https://social-plugin.line.me/lineit/share?url=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fcitizen-the-3-nc0201-54a%2F&text=Citizen%20%E8%A5%BF%E9%90%B5%E5%9F%8E%20%E9%A0%82%E7%B4%9A%E8%87%AA%E5%8B%95%E6%A9%9F%E8%8A%AF%20THE%20CITIZEN%20%E9%87%91%E9%B7%B9%20%E5%8F%B0%E7%81%A3%E9%99%90%E9%87%8F3%E9%9A%BB%20NC0201-54A%20%E4%BA%8C%E6%89%8B%EF%BD%9CBarthON%20%E9%90%98%E9%8C%B6%20%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8%E5%AF%A6%E6%8B%8D" target="_blank" rel="noopener">LINE</a>
+          <button class="share-btn" type="button" data-share="copy" id="copyLink">複製連結</button>
         </div>
       </div>
     </div>
@@ -232,7 +249,7 @@
     </div>
     <div class="similar-grid">
       <a class="scard" href="/watches/zenith-chronomaster-sport-18k-18-3101-3600-21-m3100/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/e9a69b063318b9f7ca89.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f'"></div>
         <div class="scard-body">
           <div class="scard-brand">ZENITH 真力時</div>
           <div class="scard-name">CHRONOMASTER SPORT 18K玫瑰金</div>
@@ -240,7 +257,7 @@
         </div>
       </a>
       <a class="scard" href="/watches/omega-seamaster-planet-ocean-600m-worldtimer-215-92-46-22-01-006/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752527986_zdz7p30jh7p_01.jpg?alt=media&amp;token=655fc7e2-627f-4777-8138-40ef5371711b" alt="OMEGA 歐米茄 Seamaster Planet Ocean 600M Worldtimer 綠松石藍" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/2224825a4746993ae9e6.webp" alt="OMEGA 歐米茄 Seamaster Planet Ocean 600M Worldtimer 綠松石藍" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752527986_zdz7p30jh7p_01.jpg?alt=media&amp;token=655fc7e2-627f-4777-8138-40ef5371711b'"></div>
         <div class="scard-body">
           <div class="scard-brand">OMEGA 歐米茄</div>
           <div class="scard-name">Seamaster Planet Ocean 600M Worldtimer 綠松石藍</div>
@@ -248,7 +265,7 @@
         </div>
       </a>
       <a class="scard" href="/watches/emile-chouriet-challenger-deep-08-1169-g-6-aw-e8/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752358746_qx8orcf72d_01.jpg?alt=media&amp;token=efe057f0-d35c-4c82-85a9-a33e60e7321b" alt="EMILE CHOURIET 艾米龍 Challenger Deep 綠面潛水錶" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/7e3f4fa6d7d00c23eea5.webp" alt="EMILE CHOURIET 艾米龍 Challenger Deep 綠面潛水錶" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752358746_qx8orcf72d_01.jpg?alt=media&amp;token=efe057f0-d35c-4c82-85a9-a33e60e7321b'"></div>
         <div class="scard-body">
           <div class="scard-brand">EMILE CHOURIET 艾米龍</div>
           <div class="scard-name">Challenger Deep 綠面潛水錶</div>
@@ -256,7 +273,7 @@
         </div>
       </a>
       <a class="scard" href="/watches/omega-aqua-terra-worldtimer-titanium-grade-5-220-92-43-22-99-001/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790740179906_qr5rdq8r56_01.jpg?alt=media&amp;token=be616801-861c-4d5f-b99e-5866e354b4dc" alt="OMEGA 歐米茄 Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/d7943e89c72bfeaac78e.webp" alt="OMEGA 歐米茄 Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790740179906_qr5rdq8r56_01.jpg?alt=media&amp;token=be616801-861c-4d5f-b99e-5866e354b4dc'"></div>
         <div class="scard-body">
           <div class="scard-brand">OMEGA 歐米茄</div>
           <div class="scard-name">Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤</div>
@@ -268,6 +285,14 @@
   </div>
 </section>
 </main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="關閉">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一張">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -291,7 +316,25 @@
   const WATCH_ID = "w1782827348308";
   const WATCH_BRAND = "Citizen 西鐵城";
   const WATCH_NAME = "頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻";
+  const WATCH_REF = "NC0201-54A";
+  const SALE_STATE = "sold";
+  const PRICE_NUM = 130000;
+  const GALLERY = ["https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_5tteee94sca____20260531145736_19_437.jpg?alt=media&token=8bb822b1-da0a-4d1c-913b-560942b2807e","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_plv5vjf8wa____20260531145739_21_437.jpg?alt=media&token=886064fd-de34-4ae8-8246-f965e8735d06","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247577_7rkvru3y67b____20260531145749_26_437.jpg?alt=media&token=eaae918f-61d2-49e9-8728-86a4842dc130","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_b5sja56fvda____20260531145800_32_437.jpg?alt=media&token=cea98fb5-6249-427f-89e7-cdb83b89d745","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_20vqj3ifsrvh____20260531145811_39_437.jpg?alt=media&token=996747f5-8fba-459c-b0af-ca1fc6535f2e","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_5dewu0xg9cc____20260531145813_40_437.jpg?alt=media&token=4d3ae5c3-0133-4fa0-b5b5-c7ba01ed86bd","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_shaxljg33co____20260531145814_41_437.jpg?alt=media&token=ab6707b8-72da-4364-8622-5cfeb09b19b2","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247578_ck0clbx5ec____20260531145816_42_437.jpg?alt=media&token=0eb216c1-066c-40f2-80c9-4c974a51fadf","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247579_z037g5as3uj____20260531145818_43_437.jpg?alt=media&token=809d6117-3622-44d3-ac2e-e656594dcf3c","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1782827247579_ve82gapykd____20260531145822_45_437.jpg?alt=media&token=58b7a6a0-afb8-4d72-ac35-7dd18ffe5134"];
+  const ITEM_NAME = "Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻";
   const INQUIRE = "Citizen 西鐵城 頂級自動機芯 THE CITIZEN 金鷹 台灣限量3隻";
+
+  window.__ga4ActiveItem = { item_id: WATCH_ID, item_name: ITEM_NAME };
+
+  if (window.__ga4 && window.__ga4.trackViewItem) {
+    window.__ga4.trackViewItem({
+      item_id: WATCH_ID,
+      item_name: ITEM_NAME,
+      item_brand: WATCH_BRAND,
+      item_variant: WATCH_REF || undefined,
+      price: PRICE_NUM,
+      sale_state: SALE_STATE
+    });
+  }
 
   try {
     const app = initializeApp(firebaseConfig);
@@ -305,27 +348,87 @@
     console.warn('analytics init failed', e);
   }
 
-  // 縮圖切換
+  // 縮圖列：切換主圖顯示（仍用輕量圖）；點主圖開 lightbox 用原圖
   document.querySelectorAll('.thumb').forEach((btn) => {
     btn.addEventListener('click', () => {
       const src = btn.getAttribute('data-src');
+      const full = btn.getAttribute('data-full');
       const main = document.getElementById('mainImg');
-      if (main && src) main.src = src;
+      if (main && src) { main.src = src; if (full) main.dataset.full = full; }
       document.querySelectorAll('.thumb').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
     });
   });
 
-  const copyBtn = document.getElementById('copyLink');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href); copyBtn.textContent = '已複製'; }
-      catch (_) { copyBtn.textContent = '請手動複製'; }
-      setTimeout(() => { copyBtn.textContent = '複製連結'; }, 1800);
-    });
+  // lightbox：永遠載入原圖
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCount = document.getElementById('lbCount');
+  let lbIdx = 0;
+  function lbShow() {
+    lbImg.src = GALLERY[lbIdx] || '';
+    lbCount.textContent = (lbIdx + 1) + ' / ' + GALLERY.length;
   }
+  function openLightbox(idx) {
+    if (!GALLERY.length) return;
+    lbIdx = idx || 0;
+    const multi = GALLERY.length > 1;
+    document.getElementById('lbPrev').style.display = multi ? 'grid' : 'none';
+    document.getElementById('lbNext').style.display = multi ? 'grid' : 'none';
+    lbCount.style.display = multi ? 'block' : 'none';
+    lbShow();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    if (window.__ga4 && window.__ga4.trackImageView) {
+      window.__ga4.trackImageView({ item_id: WATCH_ID, item_name: ITEM_NAME });
+    }
+  }
+  document.getElementById('gMain').addEventListener('click', () => {
+    const full = document.getElementById('mainImg').dataset.full;
+    const idx = Math.max(0, GALLERY.indexOf(full));
+    openLightbox(idx);
+  });
+  document.getElementById('lbClose').onclick = () => {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  };
+  document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx - 1 + GALLERY.length) % GALLERY.length; lbShow(); };
+  document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx + 1) % GALLERY.length; lbShow(); };
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) document.getElementById('lbClose').click(); });
 
-  // 帶回詢問錶款到首頁（sessionStorage）
+  // share
+  const shareMethod = { fb: 'facebook', line: 'line', copy: 'copy_link' };
+  document.querySelectorAll('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const kind = btn.getAttribute('data-share');
+      if (window.__ga4 && window.__ga4.trackShare) {
+        window.__ga4.trackShare({ method: shareMethod[kind] || kind, item_id: WATCH_ID });
+      }
+      if (kind === 'copy') {
+        try { await navigator.clipboard.writeText(location.href); btn.textContent = '已複製'; }
+        catch (_) { btn.textContent = '請手動複製'; }
+        setTimeout(() => { btn.textContent = '複製連結'; }, 1800);
+      }
+    });
+  });
+
+  // contact_click
+  const contactMethodMap = {
+    'fb-marketplace': 'fb_marketplace',
+    messenger: 'messenger',
+    line: 'line',
+    instagram: 'instagram',
+    phone: 'phone'
+  };
+  document.querySelectorAll('[data-link]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const method = contactMethodMap[a.getAttribute('data-link')];
+      if (method && window.__ga4 && window.__ga4.trackContactClick) {
+        window.__ga4.trackContactClick({ method, item_id: WATCH_ID, item_name: ITEM_NAME });
+      }
+    });
+  });
+
   const inq = document.getElementById('inquireBtn');
   if (inq) {
     inq.addEventListener('click', () => {

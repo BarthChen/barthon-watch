@@ -121,6 +121,16 @@
   .scard-price{font-family:var(--serif-en);color:var(--gold-bright);font-size:16px}
   .similar-more{margin-top:22px}
   .similar-more a{color:var(--gold);letter-spacing:.06em}
+  .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .contact-row a{font-size:12px;letter-spacing:.06em;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft)}
+  .contact-row a:hover{border-color:var(--gold);color:var(--gold-bright)}
+  .g-main{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(3,5,8,.95)}
+  .lightbox.open{display:flex}
+  .lb-img{max-width:92vw;max-height:88vh;object-fit:contain}
+  .lb-btn{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:rgba(7,11,16,.72);border:1px solid var(--line-strong);border-radius:50%;color:var(--ink);cursor:pointer}
+  .lb-close{top:20px;right:20px}.lb-prev{left:24px;top:50%;transform:translateY(-50%)}.lb-next{right:24px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ink-soft);background:rgba(7,11,16,.72);padding:6px 14px;border-radius:20px}
   footer.site{border-top:1px solid var(--line);padding:40px 0 28px;color:var(--muted);font-size:13px}
   .foot-brand .mark{font-family:var(--serif-en);font-size:22px;color:var(--ink);margin-bottom:8px}
   .foot-brand .mark em{color:var(--gold);font-style:normal}
@@ -163,16 +173,16 @@
   <section class="product">
     <div class="wrap product-grid">
       <div class="gallery">
-        <div class="g-main" id="gMain">
-          <img id="mainImg" src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207359361_mbt6c9tu7we_01-dial-hand.jpg?alt=media&amp;token=f58c8044-2c3d-43ea-899d-2b781f8b99d3" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍">
+        <div class="g-main" id="gMain" title="點擊放大原圖">
+          <img id="mainImg" src="/thumbs/3052dbb3a859187b84ce.webp" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207359361_mbt6c9tu7we_01-dial-hand.jpg?alt=media&amp;token=f58c8044-2c3d-43ea-899d-2b781f8b99d3" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.onerror=null;this.src=this.dataset.full}">
           <div class="sold-mask"><span class="sold-stamp">已售出</span></div>
         </div>
-        <div class="g-thumbs"><button type="button" class="thumb is-active" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207359361_mbt6c9tu7we_01-dial-hand.jpg?alt=media&amp;token=f58c8044-2c3d-43ea-899d-2b781f8b99d3" aria-label="照片 1"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207359361_mbt6c9tu7we_01-dial-hand.jpg?alt=media&amp;token=f58c8044-2c3d-43ea-899d-2b781f8b99d3" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 1" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207360883_f20k94nyy5_02-dial-close.jpg?alt=media&amp;token=00062ed6-dc50-4a1e-9d43-480f63cc64c4" aria-label="照片 2"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207360883_f20k94nyy5_02-dial-close.jpg?alt=media&amp;token=00062ed6-dc50-4a1e-9d43-480f63cc64c4" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 2" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207362402_8m9nprr6uwy_03-wrist-angle.jpg?alt=media&amp;token=9feb55e9-0fc6-48c2-b575-616915bb7722" aria-label="照片 3"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207362402_8m9nprr6uwy_03-wrist-angle.jpg?alt=media&amp;token=9feb55e9-0fc6-48c2-b575-616915bb7722" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 3" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207363920_s0bibzjz23s_04-buckle.jpg?alt=media&amp;token=4a173b9b-1123-4209-8b4b-9e22f19f7d93" aria-label="照片 4"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207363920_s0bibzjz23s_04-buckle.jpg?alt=media&amp;token=4a173b9b-1123-4209-8b4b-9e22f19f7d93" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 4" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207365440_lwqbiszh1v_05-on-wrist.jpg?alt=media&amp;token=ef820e1a-32d3-4431-8fcf-697927bf6293" aria-label="照片 5"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207365440_lwqbiszh1v_05-on-wrist.jpg?alt=media&amp;token=ef820e1a-32d3-4431-8fcf-697927bf6293" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 5" loading="lazy" decoding="async"></button>
-          <button type="button" class="thumb" data-src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207366958_7i23oic53tq_06-strap-buckle.jpg?alt=media&amp;token=974bfbe0-81f1-49f9-b99e-a40061c35114" aria-label="照片 6"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207366958_7i23oic53tq_06-strap-buckle.jpg?alt=media&amp;token=974bfbe0-81f1-49f9-b99e-a40061c35114" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 6" loading="lazy" decoding="async"></button></div>
+        <div class="g-thumbs"><button type="button" class="thumb is-active" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207359361_mbt6c9tu7we_01-dial-hand.jpg?alt=media&amp;token=f58c8044-2c3d-43ea-899d-2b781f8b99d3" data-src="/thumbs/3052dbb3a859187b84ce.webp" aria-label="照片 1"><img src="/thumbs/3052dbb3a859187b84ce.webp" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 1" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207360883_f20k94nyy5_02-dial-close.jpg?alt=media&amp;token=00062ed6-dc50-4a1e-9d43-480f63cc64c4" data-src="/thumbs/22e39201d82c52decb9f.webp" aria-label="照片 2"><img src="/thumbs/22e39201d82c52decb9f.webp" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 2" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207362402_8m9nprr6uwy_03-wrist-angle.jpg?alt=media&amp;token=9feb55e9-0fc6-48c2-b575-616915bb7722" data-src="/thumbs/10be91c1556e1eecea43.webp" aria-label="照片 3"><img src="/thumbs/10be91c1556e1eecea43.webp" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 3" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207363920_s0bibzjz23s_04-buckle.jpg?alt=media&amp;token=4a173b9b-1123-4209-8b4b-9e22f19f7d93" data-src="/thumbs/dff7b8a8949ad7c9aea3.webp" aria-label="照片 4"><img src="/thumbs/dff7b8a8949ad7c9aea3.webp" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 4" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207365440_lwqbiszh1v_05-on-wrist.jpg?alt=media&amp;token=ef820e1a-32d3-4431-8fcf-697927bf6293" data-src="/thumbs/0173c9fa326a4e9cb0f1.webp" aria-label="照片 5"><img src="/thumbs/0173c9fa326a4e9cb0f1.webp" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="thumb" data-full="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207366958_7i23oic53tq_06-strap-buckle.jpg?alt=media&amp;token=974bfbe0-81f1-49f9-b99e-a40061c35114" data-src="/thumbs/0d4ee96e20fafd0debf7.webp" aria-label="照片 6"><img src="/thumbs/0d4ee96e20fafd0debf7.webp" alt="CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版 實拍 6" loading="lazy" decoding="async"></button></div>
       </div>
       <div class="info">
         <div class="brand-line">CERTINA 雪鐵納</div>
@@ -240,11 +250,18 @@ PH1000M 本身也是 CERTINA 很有歷史味道的一條產品線，設計源自
           <a class="btn btn-gold" href="/#contact" id="inquireBtn"><i data-lucide="message-square"></i>私訊預約同款／調貨</a>
           <a class="btn btn-ghost" href="/#collection"><i data-lucide="arrow-left"></i>返回精選</a>
         </div>
+        <div class="contact-row">
+          <a href="https://www.facebook.com/profile.php?id=61590091392593" data-link="messenger" target="_blank" rel="noopener">Messenger</a>
+          <a href="https://www.facebook.com/profile.php?id=61590091392593" data-link="fb-marketplace" target="_blank" rel="noopener">FB Marketplace</a>
+          <a href="https://www.instagram.com/barthonwatch" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://line.me/R/ti/p/~barthchen" data-link="line" target="_blank" rel="noopener">LINE</a>
+          <a href="tel:0930869399" data-link="phone">電話</a>
+        </div>
         <div class="share">
           <span class="share-label">分享</span>
-          <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fcertina-ds-super-ph1000m-stc-c024-907-17-041-10%2F" target="_blank" rel="noopener">FB</a>
-          <a class="share-btn" href="https://social-plugin.line.me/lineit/share?url=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fcertina-ds-super-ph1000m-stc-c024-907-17-041-10%2F&text=CERTINA%20%E9%9B%AA%E9%90%B5%E7%B4%8D%20DS%20Super%20PH1000M%20STC%EF%BD%9C%E5%8D%83%E7%B1%B3%E6%BD%9B%E6%B0%B4%E3%83%BB%E6%B5%B7%E9%BE%9C%E4%BF%9D%E8%82%B2%E7%89%B9%E5%88%A5%E7%89%88%20C024.907.17.041.10%20%E4%BA%8C%E6%89%8B%EF%BD%9CBarthON%20%E9%90%98%E9%8C%B6%20%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8%E5%AF%A6%E6%8B%8D" target="_blank" rel="noopener">LINE</a>
-          <button class="share-btn" type="button" id="copyLink">複製連結</button>
+          <a class="share-btn" data-share="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fcertina-ds-super-ph1000m-stc-c024-907-17-041-10%2F" target="_blank" rel="noopener">FB</a>
+          <a class="share-btn" data-share="line" href="https://social-plugin.line.me/lineit/share?url=https%3A%2F%2Fbarthon-watch.web.app%2Fwatches%2Fcertina-ds-super-ph1000m-stc-c024-907-17-041-10%2F&text=CERTINA%20%E9%9B%AA%E9%90%B5%E7%B4%8D%20DS%20Super%20PH1000M%20STC%EF%BD%9C%E5%8D%83%E7%B1%B3%E6%BD%9B%E6%B0%B4%E3%83%BB%E6%B5%B7%E9%BE%9C%E4%BF%9D%E8%82%B2%E7%89%B9%E5%88%A5%E7%89%88%20C024.907.17.041.10%20%E4%BA%8C%E6%89%8B%EF%BD%9CBarthON%20%E9%90%98%E9%8C%B6%20%E5%8F%B0%E7%81%A3%E7%8F%BE%E8%B2%A8%E5%AF%A6%E6%8B%8D" target="_blank" rel="noopener">LINE</a>
+          <button class="share-btn" type="button" data-share="copy" id="copyLink">複製連結</button>
         </div>
       </div>
     </div>
@@ -260,7 +277,7 @@ PH1000M 本身也是 CERTINA 很有歷史味道的一條產品線，設計源自
     </div>
     <div class="similar-grid">
       <a class="scard" href="/watches/zenith-chronomaster-sport-18k-18-3101-3600-21-m3100/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/e9a69b063318b9f7ca89.webp" alt="ZENITH 真力時 CHRONOMASTER SPORT 18K玫瑰金" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1793723178326_08ldefmdf6mw_04-dial-ZENITH-CHRONOMASTER-SPORT-18.3101.3600.jpg?alt=media&amp;token=c6c5ce80-73c1-403f-bfe4-27e7add3e52f'"></div>
         <div class="scard-body">
           <div class="scard-brand">ZENITH 真力時</div>
           <div class="scard-name">CHRONOMASTER SPORT 18K玫瑰金</div>
@@ -268,7 +285,7 @@ PH1000M 本身也是 CERTINA 很有歷史味道的一條產品線，設計源自
         </div>
       </a>
       <a class="scard" href="/watches/omega-seamaster-planet-ocean-600m-worldtimer-215-92-46-22-01-006/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752527986_zdz7p30jh7p_01.jpg?alt=media&amp;token=655fc7e2-627f-4777-8138-40ef5371711b" alt="OMEGA 歐米茄 Seamaster Planet Ocean 600M Worldtimer 綠松石藍" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/2224825a4746993ae9e6.webp" alt="OMEGA 歐米茄 Seamaster Planet Ocean 600M Worldtimer 綠松石藍" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752527986_zdz7p30jh7p_01.jpg?alt=media&amp;token=655fc7e2-627f-4777-8138-40ef5371711b'"></div>
         <div class="scard-body">
           <div class="scard-brand">OMEGA 歐米茄</div>
           <div class="scard-name">Seamaster Planet Ocean 600M Worldtimer 綠松石藍</div>
@@ -276,7 +293,7 @@ PH1000M 本身也是 CERTINA 很有歷史味道的一條產品線，設計源自
         </div>
       </a>
       <a class="scard" href="/watches/emile-chouriet-challenger-deep-08-1169-g-6-aw-e8/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752358746_qx8orcf72d_01.jpg?alt=media&amp;token=efe057f0-d35c-4c82-85a9-a33e60e7321b" alt="EMILE CHOURIET 艾米龍 Challenger Deep 綠面潛水錶" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/7e3f4fa6d7d00c23eea5.webp" alt="EMILE CHOURIET 艾米龍 Challenger Deep 綠面潛水錶" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790752358746_qx8orcf72d_01.jpg?alt=media&amp;token=efe057f0-d35c-4c82-85a9-a33e60e7321b'"></div>
         <div class="scard-body">
           <div class="scard-brand">EMILE CHOURIET 艾米龍</div>
           <div class="scard-name">Challenger Deep 綠面潛水錶</div>
@@ -284,7 +301,7 @@ PH1000M 本身也是 CERTINA 很有歷史味道的一條產品線，設計源自
         </div>
       </a>
       <a class="scard" href="/watches/omega-aqua-terra-worldtimer-titanium-grade-5-220-92-43-22-99-001/">
-        <div class="scard-media"><img src="https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790740179906_qr5rdq8r56_01.jpg?alt=media&amp;token=be616801-861c-4d5f-b99e-5866e354b4dc" alt="OMEGA 歐米茄 Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤" loading="lazy"></div>
+        <div class="scard-media"><img src="/thumbs/d7943e89c72bfeaac78e.webp" alt="OMEGA 歐米茄 Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤" loading="lazy" onerror="this.onerror=null;this.src='https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1790740179906_qr5rdq8r56_01.jpg?alt=media&amp;token=be616801-861c-4d5f-b99e-5866e354b4dc'"></div>
         <div class="scard-body">
           <div class="scard-brand">OMEGA 歐米茄</div>
           <div class="scard-name">Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤</div>
@@ -296,6 +313,14 @@ PH1000M 本身也是 CERTINA 很有歷史味道的一條產品線，設計源自
   </div>
 </section>
 </main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="關閉">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一張">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -319,7 +344,25 @@ PH1000M 本身也是 CERTINA 很有歷史味道的一條產品線，設計源自
   const WATCH_ID = "w1791207380306";
   const WATCH_BRAND = "CERTINA 雪鐵納";
   const WATCH_NAME = "DS Super PH1000M STC｜千米潛水・海龜保育特別版";
+  const WATCH_REF = "C024.907.17.041.10";
+  const SALE_STATE = "sold";
+  const PRICE_NUM = 25000;
+  const GALLERY = ["https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207359361_mbt6c9tu7we_01-dial-hand.jpg?alt=media&token=f58c8044-2c3d-43ea-899d-2b781f8b99d3","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207360883_f20k94nyy5_02-dial-close.jpg?alt=media&token=00062ed6-dc50-4a1e-9d43-480f63cc64c4","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207362402_8m9nprr6uwy_03-wrist-angle.jpg?alt=media&token=9feb55e9-0fc6-48c2-b575-616915bb7722","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207363920_s0bibzjz23s_04-buckle.jpg?alt=media&token=4a173b9b-1123-4209-8b4b-9e22f19f7d93","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207365440_lwqbiszh1v_05-on-wrist.jpg?alt=media&token=ef820e1a-32d3-4431-8fcf-697927bf6293","https://firebasestorage.googleapis.com/v0/b/barthon-watch.firebasestorage.app/o/watches%2F1791207366958_7i23oic53tq_06-strap-buckle.jpg?alt=media&token=974bfbe0-81f1-49f9-b99e-a40061c35114"];
+  const ITEM_NAME = "CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版";
   const INQUIRE = "CERTINA 雪鐵納 DS Super PH1000M STC｜千米潛水・海龜保育特別版";
+
+  window.__ga4ActiveItem = { item_id: WATCH_ID, item_name: ITEM_NAME };
+
+  if (window.__ga4 && window.__ga4.trackViewItem) {
+    window.__ga4.trackViewItem({
+      item_id: WATCH_ID,
+      item_name: ITEM_NAME,
+      item_brand: WATCH_BRAND,
+      item_variant: WATCH_REF || undefined,
+      price: PRICE_NUM,
+      sale_state: SALE_STATE
+    });
+  }
 
   try {
     const app = initializeApp(firebaseConfig);
@@ -333,27 +376,87 @@ PH1000M 本身也是 CERTINA 很有歷史味道的一條產品線，設計源自
     console.warn('analytics init failed', e);
   }
 
-  // 縮圖切換
+  // 縮圖列：切換主圖顯示（仍用輕量圖）；點主圖開 lightbox 用原圖
   document.querySelectorAll('.thumb').forEach((btn) => {
     btn.addEventListener('click', () => {
       const src = btn.getAttribute('data-src');
+      const full = btn.getAttribute('data-full');
       const main = document.getElementById('mainImg');
-      if (main && src) main.src = src;
+      if (main && src) { main.src = src; if (full) main.dataset.full = full; }
       document.querySelectorAll('.thumb').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
     });
   });
 
-  const copyBtn = document.getElementById('copyLink');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href); copyBtn.textContent = '已複製'; }
-      catch (_) { copyBtn.textContent = '請手動複製'; }
-      setTimeout(() => { copyBtn.textContent = '複製連結'; }, 1800);
-    });
+  // lightbox：永遠載入原圖
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCount = document.getElementById('lbCount');
+  let lbIdx = 0;
+  function lbShow() {
+    lbImg.src = GALLERY[lbIdx] || '';
+    lbCount.textContent = (lbIdx + 1) + ' / ' + GALLERY.length;
   }
+  function openLightbox(idx) {
+    if (!GALLERY.length) return;
+    lbIdx = idx || 0;
+    const multi = GALLERY.length > 1;
+    document.getElementById('lbPrev').style.display = multi ? 'grid' : 'none';
+    document.getElementById('lbNext').style.display = multi ? 'grid' : 'none';
+    lbCount.style.display = multi ? 'block' : 'none';
+    lbShow();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    if (window.__ga4 && window.__ga4.trackImageView) {
+      window.__ga4.trackImageView({ item_id: WATCH_ID, item_name: ITEM_NAME });
+    }
+  }
+  document.getElementById('gMain').addEventListener('click', () => {
+    const full = document.getElementById('mainImg').dataset.full;
+    const idx = Math.max(0, GALLERY.indexOf(full));
+    openLightbox(idx);
+  });
+  document.getElementById('lbClose').onclick = () => {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  };
+  document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx - 1 + GALLERY.length) % GALLERY.length; lbShow(); };
+  document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); lbIdx = (lbIdx + 1) % GALLERY.length; lbShow(); };
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) document.getElementById('lbClose').click(); });
 
-  // 帶回詢問錶款到首頁（sessionStorage）
+  // share
+  const shareMethod = { fb: 'facebook', line: 'line', copy: 'copy_link' };
+  document.querySelectorAll('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const kind = btn.getAttribute('data-share');
+      if (window.__ga4 && window.__ga4.trackShare) {
+        window.__ga4.trackShare({ method: shareMethod[kind] || kind, item_id: WATCH_ID });
+      }
+      if (kind === 'copy') {
+        try { await navigator.clipboard.writeText(location.href); btn.textContent = '已複製'; }
+        catch (_) { btn.textContent = '請手動複製'; }
+        setTimeout(() => { btn.textContent = '複製連結'; }, 1800);
+      }
+    });
+  });
+
+  // contact_click
+  const contactMethodMap = {
+    'fb-marketplace': 'fb_marketplace',
+    messenger: 'messenger',
+    line: 'line',
+    instagram: 'instagram',
+    phone: 'phone'
+  };
+  document.querySelectorAll('[data-link]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const method = contactMethodMap[a.getAttribute('data-link')];
+      if (method && window.__ga4 && window.__ga4.trackContactClick) {
+        window.__ga4.trackContactClick({ method, item_id: WATCH_ID, item_name: ITEM_NAME });
+      }
+    });
+  });
+
   const inq = document.getElementById('inquireBtn');
   if (inq) {
     inq.addEventListener('click', () => {
