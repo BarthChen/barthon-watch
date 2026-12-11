@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -11,6 +12,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # 從 Firestore REST（watches 公開讀）產生靜態腕錶頁 + sitemap + 首頁 SEO 注入
+      # 不需額外 secret；named database = barthon
+      - name: Generate SEO static pages
+        run: node scripts/generate-seo.mjs
 
       # 用 firebase-tools 直接部署。舊的 action-hosting-deploy@v0 會在發布到 live
       # 後重複 release 同一版本而回 400 FAILED_PRECONDITION,造成「部署成功卻紅燈」。
