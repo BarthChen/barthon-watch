@@ -33,7 +33,55 @@ const MARKERS = {
   thumbMap: ['<!-- SEO_THUMB_MAP_START -->', '<!-- SEO_THUMB_MAP_END -->'],
   itemList: ['<!-- SEO_ITEMLIST_START -->', '<!-- SEO_ITEMLIST_END -->'],
   watchLinks: ['<!-- SEO_WATCH_LINKS_START -->', '<!-- SEO_WATCH_LINKS_END -->'],
+  featuredWatches: ['<!-- FEATURED_WATCHES_START -->', '<!-- FEATURED_WATCHES_END -->'],
+  guideCompare: ['<!-- GUIDE_COMPARE_TABLE_START -->', '<!-- GUIDE_COMPARE_TABLE_END -->'],
+  guideCards: ['<!-- GUIDE_WATCH_CARDS_START -->', '<!-- GUIDE_WATCH_CARDS_END -->'],
+  guideJsonLd: ['<!-- GUIDE_JSONLD_START -->', '<!-- GUIDE_JSONLD_END -->'],
 };
+
+/** 年終指南鎖定的五支現貨（以 slug 對齊，不可捏造） */
+const GUIDE_SPECS = [
+  {
+    match: (w) => /sky-dweller/i.test(w.slug) || String(w.ref || '').includes('336934'),
+    anchor: 'rolex-sky',
+    blurb: '年旅人／雙時區功能向的運動正裝選擇',
+    occasion: '商務旅行、正式場合也能壓得住的複雜功能款；錶徑與厚實度偏存在感，適合喜歡「一眼識別勞力士」的藏家。',
+    market: 'Sky-Dweller 在二手市場長期屬於關注度高的複雜功能款，實際成交會隨盤面顏色、錶帶與年份明顯拉開差距。本文僅描述一般市場觀察，不保證漲價或保值。',
+    detail: '實拍時請多看年度轉環與面盤印刷對齊、錶耳與錶帶接縫，以及保卡序號是否與錶身一致。功能複雜，面交時可請賣方示範本地時間／第二時區切換。',
+  },
+  {
+    match: (w) => /yacht-master/i.test(w.slug) || String(w.ref || '').includes('16628'),
+    anchor: 'rolex-ym',
+    blurb: '全金遊艇氣場、休閒與正式之間的經典橋樑',
+    occasion: '度假、晚宴或想讓金質感成為主角的日常；黑貝母面在光線下層次多，屬於「識貨的人會多看一眼」的方向。',
+    market: '舊款全金 Yacht-Master 流通量相對少，行情多半反映材質、盤面與原廠保養紀錄。請以當下實物與配件為準，勿把歷史成交當成未來保證。',
+    detail: '重點看貝母面天然紋理、錶圈數字磨損是否自然，以及 RSC 或原廠保養文件效期。金錶請特別留意刮痕位置與翻新痕跡。',
+  },
+  {
+    match: (w) => /chronomaster|zenith/i.test(w.slug) || String(w.ref || '').includes('18.3101.3600'),
+    anchor: 'zenith',
+    blurb: '18K 玫瑰金計時，運動錶殼遇上貴金屬質感',
+    occasion: '喜歡計時碼錶、又想要玫瑰金溫潤色澤的場合——從週末午餐到晚宴都能切換。',
+    market: 'Zenith Chronomaster Sport 在近年討論度高，玫瑰金版本關注的是成色、錶帶狀態與全套完整度。市場熱度≠未來價格方向，請自行查證近期成交。',
+    detail: '實拍可對照面盤計時刻度、陶瓷圈與玫瑰金殼的色差；透視底蓋可看 El Primero 系機芯整理狀況。金錶同樣建議當面看刮痕與拋光是否過度。',
+  },
+  {
+    match: (w) => /aqua-terra/i.test(w.slug) || /aqua\s*terra/i.test(String(w.name || '')),
+    anchor: 'omega-at',
+    blurb: '鈦金屬世界時區，日常旅行取向、配重友善',
+    occasion: '長時間配戴、出差或想要世界時區功能但不想要過重金屬感時很合適；雷射地球盤是辨識度來源。',
+    market: 'Aqua Terra Worldtimer 鈦款在二手圈以「可日戴的世界時」被討論，價格帶通常低於同類貴金屬勞力士。觀察流通與配件即可，勿解讀為投資建議。',
+    detail: '看鈦金屬表面是否有異常拋痕、地球盤細節與外圈城市環對位；世界時操作請當面請賣方示範，並確認走時穩定。',
+  },
+  {
+    match: (w) => /planet-ocean/i.test(w.slug) || /planet\s*ocean/i.test(String(w.name || '')),
+    anchor: 'omega-po',
+    blurb: '潛水錶輪廓加上世界時，休閒運動向更明確',
+    occasion: '休閒、戶外與週末穿著；綠松石藍盤面個性強，適合想和「正裝金錶」做出區隔的藏家。',
+    market: 'Planet Ocean Worldtimer 屬於歐米茄潛水家族的功能延伸款，二手關注點多在盤色、錶帶與盒單。行情會隨熱門盤面波動，僅供觀察。',
+    detail: '檢查錶圈轉動段落感、氦氣閥與錶冠螺鎖；顏色盤請在自然光下確認色偏。世界時城市環與指針層次是實拍時最值得放大看的地方。',
+  },
+];
 
 /** @type {Record<string, string>} */
 let THUMB_MAP = {};
@@ -283,26 +331,109 @@ function pageDescription(w) {
   return parts.join('，');
 }
 
+/** @param {any} brand */
+function brandKey(brand) {
+  return String(brand || '')
+    .toLowerCase()
+    .replace(/勞力士|歐米茄|真力時|帝舵|百靈|沛納海|萬國|名士|雪鐵納|星辰|西鐵城|豪利時|飛亞達|艾米龍/g, '')
+    .replace(/[^a-z0-9]/g, '')
+    .slice(0, 12);
+}
+
 /**
- * 已售出推薦：同品牌現貨優先，其次同類型，最多 4 支。
+ * 同價位／同品牌推薦：在售與已售頁皆產生 3–4 支（排除本支）。
+ * 優先同品牌、其次相近價位帶的在售現貨；不足時以其他在售補足。
  * @param {any} watch
  * @param {any[]} all
+ * @param {number} [want]
  */
-function recommendSimilar(watch, all) {
-  const state = normalizeSaleState(watch);
-  if (state !== 'sold') return [];
+function recommendSimilar(watch, all, want = 4) {
   const inStock = all.filter(
     (w) => w.id !== watch.id && normalizeSaleState(w) === 'sale'
   );
+  if (!inStock.length) return [];
+  const myBrand = brandKey(watch.brand);
+  const myPrice = parsePriceNumber(watch.price);
   const scored = inStock.map((w) => {
     let score = 0;
-    if (w.brand && watch.brand && w.brand === watch.brand) score += 10;
-    if (w.cat && watch.cat && w.cat === watch.cat) score += 5;
-    if (w.condition && watch.condition && w.condition === watch.condition) score += 1;
+    const b = brandKey(w.brand);
+    if (myBrand && b && (b === myBrand || String(w.brand) === String(watch.brand))) score += 100;
+    const p = parsePriceNumber(w.price);
+    if (myPrice != null && p != null && myPrice > 0) {
+      const ratio = Math.abs(p - myPrice) / myPrice;
+      score += Math.max(0, 50 - ratio * 80);
+    }
+    if (w.cat && watch.cat && w.cat === watch.cat) score += 8;
+    if (w.condition && watch.condition && w.condition === watch.condition) score += 2;
     return { w, score };
   });
-  scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, 4).map((x) => x.w);
+  scored.sort((a, b) => b.score - a.score || String(b.w._updateTime || '').localeCompare(String(a.w._updateTime || '')));
+  const take = Math.min(Math.max(want, 3), 4, scored.length);
+  return scored.slice(0, take).map((x) => x.w);
+}
+
+/**
+ * 上一支／下一支「在售現貨」循環導覽。
+ * 已售／已收訂頁：以最接近價位的在售為錨點，仍導向在售，避免斷鏈。
+ * @param {any} watch
+ * @param {any[]} saleList 已排序的在售列表
+ */
+function getPrevNext(watch, saleList) {
+  if (!saleList.length) return { prev: null, next: null };
+  if (saleList.length === 1) {
+    const only = saleList[0];
+    if (only.id === watch.id) return { prev: null, next: null };
+    return { prev: only, next: only };
+  }
+  let idx = saleList.findIndex((w) => w.id === watch.id);
+  if (idx < 0) {
+    const price = parsePriceNumber(watch.price) || 0;
+    let best = Infinity;
+    saleList.forEach((w, i) => {
+      const d = Math.abs((parsePriceNumber(w.price) || 0) - price);
+      if (d < best) {
+        best = d;
+        idx = i;
+      }
+    });
+    return {
+      prev: saleList[(idx - 1 + saleList.length) % saleList.length],
+      next: saleList[(idx + 1) % saleList.length],
+    };
+  }
+  return {
+    prev: saleList[(idx - 1 + saleList.length) % saleList.length],
+    next: saleList[(idx + 1) % saleList.length],
+  };
+}
+
+/**
+ * 推薦／精選卡片 HTML（縮圖 + 品牌 + 名稱 + 價格 + 狀態）
+ * @param {any[]} watches
+ * @param {{ track?: boolean }} [opts]
+ */
+function renderWatchCards(watches, opts = {}) {
+  return watches
+    .map((s) => {
+      const img = (s.images && s.images[0]) || '';
+      const t = img ? thumbOf(img) || img : '';
+      const state = normalizeSaleState(s);
+      const name = String(s.name || '').trim();
+      const brand = String(s.brand || '').trim();
+      const itemName = [brand, name].filter(Boolean).join(' ');
+      const dataAttrs = opts.track
+        ? ` data-id="${escapeHtml(s.id)}" data-name="${escapeHtml(itemName)}"`
+        : '';
+      return `<a class="scard" href="/watches/${escapeHtml(s.slug)}/"${dataAttrs}>
+        <div class="scard-media">${t ? `<img src="${escapeHtml(t)}" alt="${escapeHtml(brand)} ${escapeHtml(name)}" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(img)}'">` : ''}</div>
+        <div class="scard-body">
+          <div class="scard-brand">${escapeHtml(brand)}</div>
+          <div class="scard-name">${escapeHtml(name)}</div>
+          <div class="scard-meta"><div class="scard-price">${escapeHtml(formatPriceDisplay(s.price))}</div><div class="scard-state">${escapeHtml(availabilityLabel(state))}</div></div>
+        </div>
+      </a>`;
+    })
+    .join('\n      ');
 }
 
 /** @param {any} w */
@@ -347,8 +478,8 @@ function buildJsonLd(w) {
 // HTML templates
 // ---------------------------------------------------------------------------
 
-/** @param {any} w @param {any[]} similar */
-function renderWatchPage(w, similar) {
+/** @param {any} w @param {any[]} similar @param {{ prev: any, next: any }} nav */
+function renderWatchPage(w, similar, nav = { prev: null, next: null }) {
   const saleState = normalizeSaleState(w);
   const title = pageTitle(w);
   const desc = pageDescription(w);
@@ -398,6 +529,11 @@ function renderWatchPage(w, similar) {
     })
     .join('\n          ');
 
+  const similarLead =
+    saleState === 'sold'
+      ? '這支已售出。以下為同品牌或相近價位、目前仍在售的實拍現貨。'
+      : '同品牌或相近價位的在售實拍，方便你左右對照手感與風格。';
+
   const similarHtml =
     similar.length === 0
       ? ''
@@ -405,27 +541,33 @@ function renderWatchPage(w, similar) {
 <section class="similar" aria-labelledby="similar-title">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">You May Also Like</span>
-      <h2 id="similar-title">目前可入手的相近錶款</h2>
-      <p>這支已售出。以下為同品牌或同類型、目前仍在售的精選。</p>
+      <span class="eyebrow">Compare Nearby</span>
+      <h2 id="similar-title">同價位／同品牌實拍比一比</h2>
+      <p>${similarLead}</p>
     </div>
     <div class="similar-grid">
-      ${similar
-        .map((s) => {
-          const img = (s.images && s.images[0]) || '';
-          const t = img ? thumbOf(img) || img : '';
-          return `<a class="scard" href="/watches/${escapeHtml(s.slug)}/">
-        <div class="scard-media">${t ? `<img src="${escapeHtml(t)}" alt="${escapeHtml(s.brand)} ${escapeHtml(s.name)}" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(img)}'">` : ''}</div>
-        <div class="scard-body">
-          <div class="scard-brand">${escapeHtml(s.brand)}</div>
-          <div class="scard-name">${escapeHtml(s.name)}</div>
-          <div class="scard-price">${escapeHtml(formatPriceDisplay(s.price))}</div>
-        </div>
-      </a>`;
-        })
-        .join('\n      ')}
+      ${renderWatchCards(similar)}
     </div>
-    <p class="similar-more"><a href="/#collection">瀏覽全部現貨 →</a></p>
+    <p class="similar-more"><a href="/#collection">瀏覽全部現貨 →</a> · <a href="/guides/year-end-watch-tw/">2026 年終買錶指南</a> · <a href="/tools/watch-check/">面交防詐自檢</a></p>
+  </div>
+</section>`;
+
+  const prevNextHtml =
+    !nav.prev && !nav.next
+      ? ''
+      : `
+<section class="browse-nav" aria-label="在售現貨切換">
+  <div class="wrap browse-nav-inner">
+    ${
+      nav.prev
+        ? `<a class="browse-link prev" href="/watches/${escapeHtml(nav.prev.slug)}/"><span class="dir">← 上一支現貨</span><span class="nm">${escapeHtml(nav.prev.brand || '')} ${escapeHtml(nav.prev.name || '')}</span></a>`
+        : '<span></span>'
+    }
+    ${
+      nav.next
+        ? `<a class="browse-link next" href="/watches/${escapeHtml(nav.next.slug)}/"><span class="dir">下一支現貨 →</span><span class="nm">${escapeHtml(nav.next.brand || '')} ${escapeHtml(nav.next.name || '')}</span></a>`
+        : '<span></span>'
+    }
   </div>
 </section>`;
 
@@ -559,9 +701,21 @@ ${JSON.stringify(jsonLd)}
   .scard-body{padding:14px 14px 16px}
   .scard-brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
   .scard-name{font-family:var(--serif-tc);font-size:15px;line-height:1.35;margin-bottom:8px}
+  .scard-meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
   .scard-price{font-family:var(--serif-en);color:var(--gold-bright);font-size:16px}
+  .scard-state{font-size:12px;color:var(--muted)}
   .similar-more{margin-top:22px}
   .similar-more a{color:var(--gold);letter-spacing:.06em}
+  .browse-nav{padding:8px 0 56px}
+  .browse-nav-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .browse-link{flex:1;min-width:220px;max-width:420px;border:1px solid var(--line);background:var(--panel);padding:16px 18px;transition:border-color .25s}
+  .browse-link:hover{border-color:var(--gold-dim)}
+  .browse-link.next{margin-left:auto;text-align:right}
+  .browse-link .dir{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .browse-link .nm{display:block;font-family:var(--serif-tc);font-size:15px;line-height:1.35;color:var(--ink-soft)}
+  .foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+  .foot-links a{color:var(--ink-soft)}
+  .foot-links a:hover{color:var(--gold)}
   .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
   .contact-row a{font-size:12px;letter-spacing:.06em;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft)}
   .contact-row a:hover{border-color:var(--gold);color:var(--gold-bright)}
@@ -595,8 +749,8 @@ ${JSON.stringify(jsonLd)}
     </a>
     <nav class="nav-links">
       <a href="/#collection">精選腕錶</a>
-      <a href="/#trust">購買保障</a>
-      <a href="/#about">關於我們</a>
+      <a href="/guides/year-end-watch-tw/">年終指南</a>
+      <a href="/tools/watch-check/">面交自檢</a>
       <a href="/#contact">聯絡</a>
     </nav>
   </div>
@@ -670,6 +824,7 @@ ${JSON.stringify(jsonLd)}
   </section>
 
   ${similarHtml}
+  ${prevNextHtml}
 </main>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -685,6 +840,11 @@ ${JSON.stringify(jsonLd)}
     <div class="foot-brand">
       <div class="mark">Barth<em>ON</em> 鐘錶</div>
       <p>一個愛錶的人，分享自己的收藏。正品保證，現貨實拍，台灣本島可面交驗錶。</p>
+      <div class="foot-links">
+        <a href="/guides/year-end-watch-tw/">2026 年終買錶指南</a>
+        <a href="/tools/watch-check/">面交防詐自檢清單</a>
+        <a href="/#collection">精選現貨</a>
+      </div>
     </div>
     <div class="foot-bottom">
       <span>© <span id="yr"></span> BarthON 鐘錶 ・ Imported Timepieces</span>
@@ -840,6 +1000,18 @@ function renderSitemap(watches) {
       changefreq: 'daily',
       priority: '1.0',
     },
+    {
+      loc: `${SITE}/tools/watch-check/`,
+      lastmod: today,
+      changefreq: 'monthly',
+      priority: '0.8',
+    },
+    {
+      loc: `${SITE}/guides/year-end-watch-tw/`,
+      lastmod: today,
+      changefreq: 'monthly',
+      priority: '0.8',
+    },
     ...watches.map((w) => ({
       loc: `${SITE}/watches/${w.slug}/`,
       lastmod: (w._updateTime || today).slice(0, 10),
@@ -862,6 +1034,151 @@ function renderSitemap(watches) {
 ${body}
 </urlset>
 `;
+}
+
+/**
+ * @param {any[]} saleWatches
+ */
+function injectWatchCheckPage(saleWatches) {
+  const pathFile = path.join(PUBLIC, 'tools', 'watch-check', 'index.html');
+  if (!fs.existsSync(pathFile)) {
+    console.warn('[seo] skip watch-check inject: file missing');
+    return;
+  }
+  const featured = saleWatches.slice(0, 4);
+  const inner = `<div class="similar-grid" id="featuredWatches">
+      ${renderWatchCards(featured, { track: true })}
+    </div>`;
+  let html = fs.readFileSync(pathFile, 'utf8');
+  html = replaceBetween(html, MARKERS.featuredWatches[0], MARKERS.featuredWatches[1], inner);
+  fs.writeFileSync(pathFile, html, 'utf8');
+  console.log(`[seo] Injected ${featured.length} featured watches → tools/watch-check/`);
+}
+
+/**
+ * @param {any[]} published
+ */
+function injectGuidePage(published) {
+  const pathFile = path.join(PUBLIC, 'guides', 'year-end-watch-tw', 'index.html');
+  if (!fs.existsSync(pathFile)) {
+    console.warn('[seo] skip guide inject: file missing');
+    return;
+  }
+
+  /** @type {any[]} */
+  const picked = [];
+  for (const spec of GUIDE_SPECS) {
+    const hit =
+      published.find((w) => spec.match(w) && normalizeSaleState(w) === 'sale') ||
+      published.find((w) => spec.match(w));
+    if (!hit) {
+      console.warn('[seo] guide watch not found for', spec.anchor);
+      continue;
+    }
+    picked.push({ w: hit, spec });
+  }
+
+  const tableInner = `<div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>錶款</th>
+              <th>價位帶</th>
+              <th>狀態</th>
+              <th>藏家速寫</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${picked
+              .map(({ w, spec }) => {
+                const label = `${escapeHtml(w.brand || '')} ${escapeHtml(w.name || '')}`;
+                return `<tr>
+              <td><strong>${label}</strong><div style="font-size:12px;color:var(--muted);margin-top:4px">${escapeHtml(String(w.ref || ''))}</div></td>
+              <td class="price">${escapeHtml(formatPriceDisplay(w.price))}</td>
+              <td>${escapeHtml(availabilityLabel(normalizeSaleState(w)))}</td>
+              <td>${escapeHtml(spec.blurb)}</td>
+              <td><a href="/watches/${escapeHtml(w.slug)}/" data-id="${escapeHtml(w.id)}" data-name="${escapeHtml([w.brand, w.name].filter(Boolean).join(' '))}">查看實拍</a></td>
+            </tr>`;
+              })
+              .join('\n            ')}
+          </tbody>
+        </table>
+      </div>`;
+
+  const cardsInner = `<div class="cards" id="guideCards">
+        ${picked
+          .map(({ w, spec }) => {
+            const img = (w.images && w.images[0]) || '';
+            const t = img ? thumbOf(img) || img : '';
+            const itemName = [w.brand, w.name].filter(Boolean).join(' ');
+            return `<article class="wcard" id="${escapeHtml(spec.anchor)}">
+          <div class="wcard-media">${t ? `<img src="${escapeHtml(t)}" alt="${escapeHtml(itemName)} 實拍" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(img)}'">` : ''}</div>
+          <div>
+            <div class="brand">${escapeHtml(w.brand || '')}</div>
+            <h3>${escapeHtml(w.name || '')}</h3>
+            <div class="price">${escapeHtml(formatPriceDisplay(w.price))}</div>
+            <div class="meta">
+              <span class="chip">${escapeHtml(availabilityLabel(normalizeSaleState(w)))}</span>
+              ${w.condition ? `<span class="chip">${escapeHtml(w.condition)}</span>` : ''}
+              ${w.ref ? `<span class="chip">Ref. ${escapeHtml(String(w.ref))}</span>` : ''}
+              ${w.material ? `<span class="chip">${escapeHtml(w.material)}</span>` : ''}
+            </div>
+            <div class="body">
+              <h4>價位帶</h4>
+              <p>本站標示 ${escapeHtml(formatPriceDisplay(w.price))}（以商品頁為準，實際可依成色與配件協商）。</p>
+              <h4>保值度與市場觀察</h4>
+              <p>${escapeHtml(spec.market)}</p>
+              <h4>配戴場合與風格</h4>
+              <p>${escapeHtml(spec.occasion)}</p>
+              <h4>實拍細節觀察</h4>
+              <p>${escapeHtml(spec.detail)}</p>
+            </div>
+            <div class="cta">
+              <a class="btn btn-gold" href="/watches/${escapeHtml(w.slug)}/" data-id="${escapeHtml(w.id)}" data-name="${escapeHtml(itemName)}">查看完整實拍與規格</a>
+            </div>
+          </div>
+        </article>`;
+          })
+          .join('\n        ')}
+      </div>`;
+
+  const images = picked
+    .map(({ w }) => (w.images && w.images[0]) || null)
+    .filter(Boolean);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: '2026 年終買錶指南：勞力士／歐米茄／真力時台灣二手實拍與選購對比',
+    description:
+      '以 BarthON 真實在售實拍為本，對比五支勞力士、歐米茄、真力時的價位帶、配戴場合與藏家觀察。',
+    inLanguage: 'zh-Hant-TW',
+    datePublished: '2026-12-12',
+    dateModified: new Date().toISOString().slice(0, 10),
+    author: { '@type': 'Person', name: 'BarthChen' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'BarthON 鐘錶',
+      url: `${SITE}/`,
+      logo: { '@type': 'ImageObject', url: `${SITE}/og-image.png` },
+    },
+    mainEntityOfPage: `${SITE}/guides/year-end-watch-tw/`,
+    image: images.length ? images : [`${SITE}/og-image.png`],
+    about: picked.map(({ w }) => ({
+      '@type': 'Product',
+      name: watchDisplayName(w),
+      url: `${SITE}/watches/${w.slug}/`,
+      brand: { '@type': 'Brand', name: w.brand || 'BarthON' },
+    })),
+  };
+  const jsonLdInner = `<script type="application/ld+json">\n${JSON.stringify(jsonLd)}\n</script>`;
+
+  let html = fs.readFileSync(pathFile, 'utf8');
+  html = replaceBetween(html, MARKERS.guideCompare[0], MARKERS.guideCompare[1], tableInner);
+  html = replaceBetween(html, MARKERS.guideCards[0], MARKERS.guideCards[1], cardsInner);
+  html = replaceBetween(html, MARKERS.guideJsonLd[0], MARKERS.guideJsonLd[1], jsonLdInner);
+  fs.writeFileSync(pathFile, html, 'utf8');
+  console.log(`[seo] Injected guide content for ${picked.length} watches → guides/year-end-watch-tw/`);
 }
 
 /** @param {any[]} watches */
@@ -944,14 +1261,20 @@ async function main() {
     }
   }
 
+  const saleList = published.filter((w) => w.saleState === 'sale');
+
   for (const w of published) {
-    const similar = recommendSimilar(w, published);
-    const html = renderWatchPage(w, similar);
+    const similar = recommendSimilar(w, published, 4);
+    const nav = getPrevNext(w, saleList);
+    const html = renderWatchPage(w, similar, nav);
     const dir = path.join(WATCHES_DIR, w.slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
   }
   console.log(`[seo] Wrote ${published.length} watch pages → public/watches/`);
+
+  injectWatchCheckPage(saleList);
+  injectGuidePage(published);
 
   const sitemap = renderSitemap(published);
   fs.writeFileSync(path.join(PUBLIC, 'sitemap.xml'), sitemap, 'utf8');
