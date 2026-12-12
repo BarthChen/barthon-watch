@@ -42,6 +42,14 @@
       {
         "source": "/watches/**",
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "/tools/**",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "/guides/**",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       }
     ]
   },

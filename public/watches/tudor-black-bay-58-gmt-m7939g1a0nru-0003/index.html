@@ -118,9 +118,21 @@
   .scard-body{padding:14px 14px 16px}
   .scard-brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
   .scard-name{font-family:var(--serif-tc);font-size:15px;line-height:1.35;margin-bottom:8px}
+  .scard-meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
   .scard-price{font-family:var(--serif-en);color:var(--gold-bright);font-size:16px}
+  .scard-state{font-size:12px;color:var(--muted)}
   .similar-more{margin-top:22px}
   .similar-more a{color:var(--gold);letter-spacing:.06em}
+  .browse-nav{padding:8px 0 56px}
+  .browse-nav-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .browse-link{flex:1;min-width:220px;max-width:420px;border:1px solid var(--line);background:var(--panel);padding:16px 18px;transition:border-color .25s}
+  .browse-link:hover{border-color:var(--gold-dim)}
+  .browse-link.next{margin-left:auto;text-align:right}
+  .browse-link .dir{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .browse-link .nm{display:block;font-family:var(--serif-tc);font-size:15px;line-height:1.35;color:var(--ink-soft)}
+  .foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+  .foot-links a{color:var(--ink-soft)}
+  .foot-links a:hover{color:var(--gold)}
   .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
   .contact-row a{font-size:12px;letter-spacing:.06em;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft)}
   .contact-row a:hover{border-color:var(--gold);color:var(--gold-bright)}
@@ -154,8 +166,8 @@
     </a>
     <nav class="nav-links">
       <a href="/#collection">精選腕錶</a>
-      <a href="/#trust">購買保障</a>
-      <a href="/#about">關於我們</a>
+      <a href="/guides/year-end-watch-tw/">年終指南</a>
+      <a href="/tools/watch-check/">面交自檢</a>
       <a href="/#contact">聯絡</a>
     </nav>
   </div>
@@ -245,9 +257,9 @@
 <section class="similar" aria-labelledby="similar-title">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">You May Also Like</span>
-      <h2 id="similar-title">目前可入手的相近錶款</h2>
-      <p>這支已售出。以下為同品牌或同類型、目前仍在售的精選。</p>
+      <span class="eyebrow">Compare Nearby</span>
+      <h2 id="similar-title">同價位／同品牌實拍比一比</h2>
+      <p>這支已售出。以下為同品牌或相近價位、目前仍在售的實拍現貨。</p>
     </div>
     <div class="similar-grid">
       <a class="scard" href="/watches/zenith-chronomaster-sport-18k-18-3101-3600-21-m3100/">
@@ -255,7 +267,7 @@
         <div class="scard-body">
           <div class="scard-brand">ZENITH 真力時</div>
           <div class="scard-name">CHRONOMASTER SPORT 18K玫瑰金</div>
-          <div class="scard-price">NT$ 908,000</div>
+          <div class="scard-meta"><div class="scard-price">NT$ 908,000</div><div class="scard-state">現貨</div></div>
         </div>
       </a>
       <a class="scard" href="/watches/omega-seamaster-planet-ocean-600m-worldtimer-215-92-46-22-01-006/">
@@ -263,7 +275,7 @@
         <div class="scard-body">
           <div class="scard-brand">OMEGA 歐米茄</div>
           <div class="scard-name">Seamaster Planet Ocean 600M Worldtimer 綠松石藍</div>
-          <div class="scard-price">NT$ 368,000</div>
+          <div class="scard-meta"><div class="scard-price">NT$ 368,000</div><div class="scard-state">現貨</div></div>
         </div>
       </a>
       <a class="scard" href="/watches/emile-chouriet-challenger-deep-08-1169-g-6-aw-e8/">
@@ -271,7 +283,7 @@
         <div class="scard-body">
           <div class="scard-brand">EMILE CHOURIET 艾米龍</div>
           <div class="scard-name">Challenger Deep 綠面潛水錶</div>
-          <div class="scard-price">NT$ 25,000</div>
+          <div class="scard-meta"><div class="scard-price">NT$ 25,000</div><div class="scard-state">現貨</div></div>
         </div>
       </a>
       <a class="scard" href="/watches/omega-aqua-terra-worldtimer-titanium-grade-5-220-92-43-22-99-001/">
@@ -279,11 +291,18 @@
         <div class="scard-body">
           <div class="scard-brand">OMEGA 歐米茄</div>
           <div class="scard-name">Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤</div>
-          <div class="scard-price">NT$ 340,000</div>
+          <div class="scard-meta"><div class="scard-price">NT$ 340,000</div><div class="scard-state">現貨</div></div>
         </div>
       </a>
     </div>
-    <p class="similar-more"><a href="/#collection">瀏覽全部現貨 →</a></p>
+    <p class="similar-more"><a href="/#collection">瀏覽全部現貨 →</a> · <a href="/guides/year-end-watch-tw/">2026 年終買錶指南</a> · <a href="/tools/watch-check/">面交防詐自檢</a></p>
+  </div>
+</section>
+  
+<section class="browse-nav" aria-label="在售現貨切換">
+  <div class="wrap browse-nav-inner">
+    <a class="browse-link prev" href="/watches/omega-seamaster-planet-ocean-600m-worldtimer-215-92-46-22-01-006/"><span class="dir">← 上一支現貨</span><span class="nm">OMEGA 歐米茄 Seamaster Planet Ocean 600M Worldtimer 綠松石藍</span></a>
+    <a class="browse-link next" href="/watches/omega-aqua-terra-worldtimer-titanium-grade-5-220-92-43-22-99-001/"><span class="dir">下一支現貨 →</span><span class="nm">OMEGA 歐米茄 Aqua Terra Worldtimer Titanium 鈦金屬世界時區・Grade 5 鈦雷射地球盤</span></a>
   </div>
 </section>
 </main>
@@ -301,6 +320,11 @@
     <div class="foot-brand">
       <div class="mark">Barth<em>ON</em> 鐘錶</div>
       <p>一個愛錶的人，分享自己的收藏。正品保證，現貨實拍，台灣本島可面交驗錶。</p>
+      <div class="foot-links">
+        <a href="/guides/year-end-watch-tw/">2026 年終買錶指南</a>
+        <a href="/tools/watch-check/">面交防詐自檢清單</a>
+        <a href="/#collection">精選現貨</a>
+      </div>
     </div>
     <div class="foot-bottom">
       <span>© <span id="yr"></span> BarthON 鐘錶 ・ Imported Timepieces</span>
